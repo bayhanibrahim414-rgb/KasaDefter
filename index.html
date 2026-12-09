@@ -293,37 +293,6 @@
         </div>
     </div>
 
-    <!-- FİREBASE BAĞLANTI AYARLARI MODALI -->
-    <div id="firebase-modal" class="fixed inset-0 z-[128] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
-        <div class="surface-card rounded-3xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto space-y-4">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-extrabold">Firebase Çoklu Cihaz Senkronizasyonu</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Farklı cihazlardan aynı şirket adına giriş yapıp canlı çalışmak için Firebase Realtime Database bilgilerinizi girin.</p>
-                </div>
-                <button type="button" onclick="closeFirebaseModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <div id="fb-modal-status" class="p-3 rounded-2xl text-xs font-bold border"></div>
-
-            <form onsubmit="handleSaveFirebaseConfig(event)" class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 mb-1">Firebase Config JSON (veya Database URL)</label>
-                    <textarea id="fb-config-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://PROJE-default-rtdb.firebaseio.com","projectId":"..."}' class="field-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono"></textarea>
-                </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Firebase Console &rarr; Project Settings &rarr; Web App bölümündeki <code>firebaseConfig</code> JSON'unu veya doğrudan <code>databaseURL</code> adresini yapıştırabilirsiniz.
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" onclick="clearFirebaseConfig()" class="py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-xs">Yerel Moda Geç</button>
-                    <button type="submit" class="py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs">Kaydet ve Bağlan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- TAM SAYFA PDF VE EXCEL ÖNİZLEME MODALI -->
     <div id="preview-modal" class="fixed inset-0 z-[125] hidden flex-col bg-slate-950/92 backdrop-blur-sm">
         <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 border-b border-slate-800 shrink-0">
@@ -353,11 +322,7 @@
     <!-- GİRİŞ / KAYIT EKRANI -->
     <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-100 via-teal-50/50 to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-teal-950">
         <div class="surface-card rounded-3xl w-full max-w-lg p-6 sm:p-10 relative">
-            <div class="flex items-center justify-between mb-4">
-                <button type="button" onclick="openFirebaseModal()" id="auth-fb-pill" class="px-3 py-1.5 rounded-xl field-input text-[11px] font-bold inline-flex items-center gap-1.5">
-                    <span id="auth-fb-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <span id="auth-fb-text">Firebase Ayarla</span>
-                </button>
+            <div class="flex items-center justify-end mb-4">
                 <button type="button" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl field-input text-xs font-bold inline-flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
                     <span>Tema</span>
@@ -483,10 +448,7 @@
                 </div>
 
                 <div class="my-4 p-3 rounded-2xl bg-white/5 border border-white/10">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Aktif İşletme</div>
-                        <span id="sidebar-sync-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">Yerel</span>
-                    </div>
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-teal-300">Aktif İşletme</div>
                     <div id="sidebar-company-name" class="font-bold text-sm text-white truncate mt-0.5">...</div>
                 </div>
 
@@ -571,10 +533,7 @@
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <h1 id="header-company-name" class="text-[11px] font-semibold text-teal-200 break-words whitespace-normal transition-all duration-700 ease-in-out origin-left">İşletme</h1>
                                         <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/35 shrink-0">KasaDefter</span>
-                                        <span id="header-sync-pill" onclick="openFirebaseModal()" class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-teal-100 border border-white/15 shrink-0">
-                                            <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                            <span id="header-sync-text">Yerel Mod</span>
-                                        </span>
+
                                     </div>
                                 </div>
                                 <p id="header-date" class="text-xs text-teal-100/80 mt-0.5"></p>
@@ -998,14 +957,6 @@
                 </button>
             </div>
 
-            <div class="flex items-center justify-between p-3.5 rounded-2xl field-input">
-                <div>
-                    <div class="font-bold text-sm">Firebase Çoklu Cihaz</div>
-                    <div class="text-xs text-slate-500 dark:text-slate-400" id="settings-fb-status">Yerel Mod</div>
-                </div>
-                <button type="button" onclick="closeSettingsModal(); openFirebaseModal()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">Ayarla</button>
-            </div>
-
             <form onsubmit="handleSaveSettings(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-slate-500 mb-1">İşletme Adı (Ayda 1 kez değiştirilebilir)</label>
@@ -1081,12 +1032,20 @@
         const STORAGE_DB_KEY = 'kasadefter_db_v1';
         const STORAGE_THEME_KEY = 'kasadefter_theme_v1';
         const STORAGE_LAST_COMPANY_KEY = 'kasadefter_last_company_v1';
-        const STORAGE_FB_CONFIG_KEY = 'kasadefter_firebase_cfg_v1';
         const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
         const CLIENT_INSTANCE_ID = 'cli_' + Math.random().toString(36).slice(2, 10);
 
-        // Doğrudan kod içine Firebase bilgilerinizi yazmak isterseniz burayı doldurabilirsiniz (veya arayüzdeki "Firebase Ayarla" butonunu kullanabilirsiniz).
-        const DEFAULT_FIREBASE_CONFIG = null;
+        // Firebase Realtime Database bilgilerinizi buraya yazın:
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCAViHR1xtdWaW4PpTnn6Ehkvnj3NZ6sQ0",
+            authDomain: "kasadefter-4b4a5.firebaseapp.com",
+            databaseURL: "https://kasadefter-4b4a5-default-rtdb.firebaseio.com",
+            projectId: "kasadefter-4b4a5",
+            storageBucket: "kasadefter-4b4a5.firebasestorage.app",
+            messagingSenderId: "246373204597",
+            appId: "1:246373204597:web:8abbc8ac02313c22b22e3c",
+            measurementId: "G-J3M6JVH3XM"
+        };
 
         let store = { accounts: {} };
         let activeAccountId = null;
@@ -1180,61 +1139,18 @@
         function getAcc() { return store.accounts[activeAccountId] || null; }
 
         /* FIREBASE YÖNETİMİ */
-        function getStoredFirebaseConfig() {
-            try {
-                const raw = localStorage.getItem(STORAGE_FB_CONFIG_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (e) {}
-            return DEFAULT_FIREBASE_CONFIG;
-        }
-
-        function updateFirebaseBadges() {
-            const dot1 = document.getElementById('auth-fb-dot');
-            const txt1 = document.getElementById('auth-fb-text');
-            const dot2 = document.getElementById('header-sync-dot');
-            const txt2 = document.getElementById('header-sync-text');
-            const sideB = document.getElementById('sidebar-sync-badge');
-            const setStatus = document.getElementById('settings-fb-status');
-
-            if (fbEnabled) {
-                if (dot1) dot1.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                if (txt1) txt1.textContent = 'Firebase Bağlı';
-                if (dot2) dot2.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-                if (txt2) txt2.textContent = 'Firebase Canlı';
-                if (sideB) { sideB.textContent = 'Canlı'; sideB.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300'; }
-                if (setStatus) setStatus.textContent = 'Bağlı (Çoklu Cihaz Aktif)';
-            } else {
-                if (dot1) dot1.className = 'w-2 h-2 rounded-full bg-amber-500';
-                if (txt1) txt1.textContent = 'Firebase Ayarla';
-                if (dot2) dot2.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
-                if (txt2) txt2.textContent = 'Yerel Mod';
-                if (sideB) { sideB.textContent = 'Yerel'; sideB.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300'; }
-                if (setStatus) setStatus.textContent = 'Yerel Mod (Yalnızca bu cihaz)';
-            }
-        }
-
         function initFirebase(cfg) {
             fbEnabled = false;
             fbDb = null;
-            if (!cfg || !cfg.databaseURL || typeof firebase === 'undefined') {
-                updateFirebaseBadges();
-                return false;
-            }
+            if (!cfg || !cfg.databaseURL || typeof firebase === 'undefined') return false;
             try {
-                let app;
-                if (firebase.apps && firebase.apps.length > 0) {
-                    app = firebase.apps[0];
-                } else {
-                    app = firebase.initializeApp(cfg);
-                }
+                let app = (firebase.apps && firebase.apps.length > 0) ? firebase.apps[0] : firebase.initializeApp(cfg);
                 fbDb = firebase.database(app);
                 fbEnabled = true;
-                updateFirebaseBadges();
                 return true;
             } catch (e) {
                 fbEnabled = false;
                 fbDb = null;
-                updateFirebaseBadges();
                 return false;
             }
         }
@@ -1275,64 +1191,6 @@
                     isApplyingRemote = false;
                 }
             });
-        }
-
-        function openFirebaseModal() {
-            const cfg = getStoredFirebaseConfig();
-            document.getElementById('fb-config-input').value = cfg ? JSON.stringify(cfg, null, 2) : '';
-            const st = document.getElementById('fb-modal-status');
-            if (fbEnabled) {
-                st.className = 'p-3 rounded-2xl text-xs font-bold border bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300';
-                st.textContent = 'Firebase aktif: Farklı cihazlardan aynı şirket adı ve şifre ile canlı senkronizasyon çalışıyor.';
-            } else {
-                st.className = 'p-3 rounded-2xl text-xs font-bold border bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300';
-                st.textContent = 'Şu anda yerel moddasınız. Çoklu cihaz senkronizasyonu için Firebase ayarınızı kaydedin.';
-            }
-            const m = document.getElementById('firebase-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeFirebaseModal() {
-            const m = document.getElementById('firebase-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
-        function handleSaveFirebaseConfig(e) {
-            e.preventDefault();
-            const raw = document.getElementById('fb-config-input').value.trim();
-            if (!raw) return showToast('Lütfen Firebase JSON veya databaseURL girin.', 'error');
-            let cfg = null;
-            try {
-                if (raw.startsWith('http')) {
-                    cfg = { databaseURL: raw };
-                } else {
-                    cfg = JSON.parse(raw);
-                }
-            } catch (err) {
-                return showToast('Geçersiz JSON formatı!', 'error');
-            }
-            if (!cfg || !cfg.databaseURL) return showToast('Config içinde databaseURL alanı zorunludur!', 'error');
-            try { localStorage.setItem(STORAGE_FB_CONFIG_KEY, JSON.stringify(cfg)); } catch (e2) {}
-            const ok = initFirebase(cfg);
-            if (ok) {
-                if (activeAccountId && store.accounts[activeAccountId]) {
-                    const acc = store.accounts[activeAccountId];
-                    const key = acc.companyKey || normalizeCompanyKey(acc.name);
-                    saveStore();
-                    attachFirebaseCompanyListener(key, activeAccountId);
-                }
-                closeFirebaseModal();
-                showToast('Firebase bağlantısı kuruldu!');
-            } else {
-                showToast('Firebase başlatılamadı, bilgileri kontrol edin.', 'error');
-            }
-        }
-        function clearFirebaseConfig() {
-            try { localStorage.removeItem(STORAGE_FB_CONFIG_KEY); } catch (e) {}
-            detachFirebaseListener();
-            fbEnabled = false;
-            fbDb = null;
-            updateFirebaseBadges();
-            closeFirebaseModal();
-            showToast('Yerel moda geçildi.');
         }
 
         function showToast(msg, type = 'success') {
@@ -1541,7 +1399,6 @@
             hdrName.textContent = compName;
             document.getElementById('sidebar-company-name').textContent = compName;
             document.getElementById('header-date').textContent = new Date().toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-            updateFirebaseBadges();
 
             clearTimeout(welcomeTimer);
             welcomeEl.style.maxHeight = '48px';
@@ -3149,7 +3006,6 @@
             document.getElementById('set-name').value = acc.name;
             document.getElementById('set-old-pin').value = '';
             document.getElementById('set-pin').value = '';
-            updateFirebaseBadges();
             const m = document.getElementById('settings-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
@@ -3238,7 +3094,7 @@
             let savedTheme = 'light';
             try { savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light'; } catch (e) {}
             applyTheme(savedTheme);
-            initFirebase(getStoredFirebaseConfig());
+            initFirebase(FIREBASE_CONFIG);
             const lastComp = getLastCompanyName();
             const loginCompEl = document.getElementById('login-company-name');
             if (loginCompEl && lastComp) loginCompEl.value = lastComp;
