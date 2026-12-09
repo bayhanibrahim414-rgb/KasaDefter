@@ -116,7 +116,7 @@
         };
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
 
@@ -314,6 +314,9 @@
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="preview-share-btn" title="Paylaş / Gönder" aria-label="Paylaş / Gönder" class="w-10 h-10 rounded-xl bg-sky-600 hover:bg-sky-700 text-white shadow-md inline-flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
                 <button type="button" id="preview-download-btn" title="İndir" aria-label="İndir" class="w-10 h-10 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:opacity-95 text-white shadow-md inline-flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 </button>
@@ -682,10 +685,16 @@
                                     <h2 class="text-base sm:text-xl font-extrabold text-teal-700 dark:text-teal-300">Bugünkü Şablon Ürünleri ve Satış</h2>
                                     <p class="text-xs text-slate-500 dark:text-slate-400">Satışlar yalnızca şablon ürünlerinden yapılır; müşteri alanı sadece Veresiye seçilince açılır.</p>
                                 </div>
-                                <button type="button" onclick="switchTab('templates')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5 shrink-0">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                                    <span>Şablonlara Git</span>
-                                </button>
+                                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                    <button type="button" onclick="openKasaTemplatesModal()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                                        <span>Hazır Şablonlar</span>
+                                    </button>
+                                    <button type="button" onclick="switchTab('templates')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                        <span>Şablonlara Git</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <div id="quick-template-strip" class="hidden flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -1085,6 +1094,38 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
                     <span>Kapat</span>
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HAZIR ŞABLONLAR AÇILIR PENCERE MODALI -->
+    <div id="kasa-templates-modal" class="fixed inset-0 z-[115] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="surface-card rounded-3xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                        <span>Hazır Şablonlar</span>
+                        <span id="kasa-tpl-modal-count" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-teal-500/15 text-teal-600 dark:text-teal-300">0</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Listeden seçerek bugünkü kasaya hızlıca ekleyin.</p>
+                </div>
+                <button type="button" onclick="closeKasaTemplatesModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 shrink-0" aria-label="Kapat">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="px-5 pt-3 pb-2 shrink-0">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-teal-600 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input id="kasa-tpl-modal-search" type="text" oninput="renderKasaTemplatesModal()" placeholder="Şablon adı ara..." class="field-input w-full pl-10 pr-4 py-2.5 rounded-xl text-sm">
+                </div>
+            </div>
+            <div id="kasa-tpl-modal-list" class="flex-1 overflow-y-auto px-5 py-2 space-y-2"></div>
+            <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button type="button" onclick="applyAllTemplatesToday(); closeKasaTemplatesModal();" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>Tümünü Kasaya Ekle</span>
+                </button>
+                <button type="button" onclick="closeKasaTemplatesModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-xs sm:text-sm">Kapat</button>
             </div>
         </div>
     </div>
@@ -1651,6 +1692,57 @@
                     <span class="text-teal-600 font-extrabold">${money(t.price)}</span>
                     <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 rounded-md border text-[11px] font-black ${stkColor}" title="Stok">${stkText}</span>
                 </button>`;
+            }).join('');
+        }
+
+        function openKasaTemplatesModal() {
+            const inp = document.getElementById('kasa-tpl-modal-search');
+            if (inp) inp.value = '';
+            renderKasaTemplatesModal();
+            const m = document.getElementById('kasa-templates-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function closeKasaTemplatesModal() {
+            const m = document.getElementById('kasa-templates-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        function addTemplateFromModal(tplId) {
+            addProductFromTpl(tplId);
+            renderKasaTemplatesModal();
+        }
+
+        function renderKasaTemplatesModal() {
+            const tpls = getAcc().templates || [];
+            const q = (document.getElementById('kasa-tpl-modal-search')?.value || '').trim().toLowerCase();
+            const filtered = q ? tpls.filter(t => (t.name || '').toLowerCase().includes(q)) : tpls;
+            const prods = getTodayProds();
+            document.getElementById('kasa-tpl-modal-count').textContent = tpls.length;
+            const listEl = document.getElementById('kasa-tpl-modal-list');
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">${tpls.length === 0 ? 'Henüz hazır şablon eklenmemiş. "Şablonlara Git" butonundan ekleyebilirsiniz.' : 'Aramanızla eşleşen şablon bulunamadı.'}</div>`;
+                return;
+            }
+            listEl.innerHTML = filtered.map(t => {
+                const stkText = (t.stock !== '' && t.stock !== undefined) ? `Stok: ${t.stock}` : 'Stok: ∞';
+                const stkCls = (t.stock !== '' && Number(t.stock) <= 5) ? 'bg-rose-500/15 text-rose-600' : 'bg-teal-500/15 text-teal-700 dark:text-teal-300';
+                const inToday = prods.some(p => p.templateId === t.id || (p.name || '').trim().toLowerCase() === (t.name || '').trim().toLowerCase());
+                return `
+                <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-sm truncate">${esc(t.name)}</div>
+                        <div class="flex flex-wrap items-center gap-2 mt-1 text-xs">
+                            <span class="font-black text-teal-600 dark:text-teal-400">${money(t.price)} / ${esc(t.unit || 'adet')}</span>
+                            <span class="px-2 py-0.5 rounded-md font-bold ${stkCls}">${stkText}</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addTemplateFromModal('${t.id}')" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 transition ${inToday ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30' : 'bg-teal-600 hover:bg-teal-700 text-white shadow-sm'}">
+                        ${inToday
+                            ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Kasada Var</span>'
+                            : '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Kasaya Ekle</span>'}
+                    </button>
+                </div>`;
             }).join('');
         }
 
@@ -2633,9 +2725,15 @@
             document.getElementById('tpl-cancel-btn').classList.add('hidden');
         }
         function deleteTemplateItem(i) {
-            getAcc().templates.splice(i, 1);
-            saveStore();
-            renderTemplates();
+            const tpl = (getAcc().templates || [])[i];
+            if (!tpl) return;
+            openConfirmModal('Şablonu Sil', `"${tpl.name}" şablonunu silmek istediğinize emin misiniz?`, () => {
+                getAcc().templates.splice(i, 1);
+                saveStore();
+                renderTemplates();
+                renderKasa();
+                showToast('Şablon silindi!');
+            });
         }
         function applyAllTemplatesToday() {
             const tpls = getAcc().templates || [];
@@ -2816,6 +2914,20 @@
             setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
         }
 
+        async function shareOrDownloadBlob(blob, filename, shareTitle) {
+            try {
+                const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: shareTitle || filename });
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+            downloadBlob(blob, filename);
+            showToast('Dosya indirildi, doğrudan gönderebilirsiniz.');
+        }
+
         function colLetter(idx) {
             let s = '';
             while (idx >= 0) {
@@ -2835,16 +2947,57 @@
             return '-';
         }
 
-        function openPdfPreviewModal(title, subtitle, infoLines, headers, rows, footerSummary, onDownload) {
+        function classifyHeaderColor(headerText) {
+            const h = trClean(headerText).toLowerCase();
+            if (h.includes('odeme') || h === 'tur' || h.includes('islem turu')) return 'payment';
+            if (h.includes('bakiye') || h === 'toplam' || h === 'tutar') return 'balance';
+            if (h.includes('borc')) return 'debt';
+            return 'default';
+        }
+
+        function classifyCellColor(headerText, cellVal) {
+            const h = trClean(headerText).toLowerCase();
+            const v = trClean(cellVal).toLowerCase();
+            if (h.includes('bakiye') || h === 'toplam') return 'balance';
+            if (h.includes('toplam odeme')) return 'nakit';
+            if (h.includes('toplam borc')) return 'veresiye';
+            if (h.includes('odeme') || h === 'tur' || h.includes('islem turu') || h === 'tutar') {
+                if (v.includes('nakit') || v.includes('odeme') || v.startsWith('-')) return 'nakit';
+                if (v.includes('kart')) return 'kart';
+                if (v.includes('veresiye') || v.includes('satis') || v.includes('borc') || v.startsWith('+')) return 'veresiye';
+            }
+            return 'default';
+        }
+
+        function openPdfPreviewModal(title, subtitle, infoLines, headers, rows, footerSummary, onDownload, onShare, badgeText = 'PDF Önizleme') {
             document.getElementById('preview-kind-badge').textContent = 'PDF';
             document.getElementById('preview-kind-badge').className = 'px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-rose-600 text-white shrink-0';
             document.getElementById('preview-modal-title').textContent = title;
             document.getElementById('preview-modal-sub').textContent = subtitle;
             document.getElementById('preview-download-btn').onclick = onDownload;
+            document.getElementById('preview-share-btn').onclick = onShare || onDownload;
 
             const infoHtml = (infoLines && infoLines.length)
                 ? `<div class="mb-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700">${infoLines.map(l => `<div><b class="text-slate-900">${esc(l.label)}:</b> ${esc(l.value)}</div>`).join('')}</div>`
                 : '';
+
+            const thHtml = headers.map(h => {
+                const kind = classifyHeaderColor(h);
+                const thCls = kind === 'payment'
+                    ? 'bg-sky-700 border-sky-800'
+                    : (kind === 'balance' ? 'bg-amber-700 border-amber-800' : (kind === 'debt' ? 'bg-rose-700 border-rose-800' : 'bg-teal-700 border-teal-800'));
+                return `<th class="border ${thCls} text-white px-3 py-2 text-left font-bold whitespace-nowrap">${esc(h)}</th>`;
+            }).join('');
+
+            const rowsHtml = rows.map(r => `<tr class="even:bg-slate-50">${r.map((c, cIdx) => {
+                const kind = classifyCellColor(headers[cIdx] || '', c);
+                const tdCls = kind === 'nakit'
+                    ? 'bg-emerald-50 text-emerald-800 font-bold'
+                    : (kind === 'kart' ? 'bg-sky-50 text-sky-800 font-bold'
+                    : (kind === 'veresiye' ? 'bg-rose-50 text-rose-800 font-bold'
+                    : (kind === 'balance' ? 'bg-amber-50 text-amber-900 font-extrabold' : '')));
+                return `<td class="border border-slate-300 px-3 py-2 whitespace-nowrap ${tdCls}">${esc(c)}</td>`;
+            }).join('')}</tr>`).join('');
 
             const box = document.getElementById('preview-render-box');
             box.innerHTML = `
@@ -2854,34 +3007,33 @@
                             <h2 class="text-xl sm:text-2xl font-black text-teal-800">${esc(title)}</h2>
                             <p class="text-xs sm:text-sm text-slate-500 mt-1">${esc(subtitle)}</p>
                         </div>
-                        <span class="text-xs font-bold text-slate-400">KasaDefter • A4 PDF Önizleme</span>
+                        <span class="text-xs font-bold text-slate-400">${esc(badgeText)}</span>
                     </div>
                     ${infoHtml}
                     <div class="overflow-x-auto">
                         <table class="w-full border-collapse text-xs sm:text-sm">
                             <thead>
-                                <tr class="bg-teal-700 text-white">
-                                    ${headers.map(h => `<th class="border border-teal-800 px-3 py-2 text-left font-bold whitespace-nowrap">${esc(h)}</th>`).join('')}
-                                </tr>
+                                <tr>${thHtml}</tr>
                             </thead>
                             <tbody>
-                                ${rows.map(r => `<tr class="even:bg-slate-50">${r.map(c => `<td class="border border-slate-300 px-3 py-2 whitespace-nowrap">${esc(c)}</td>`).join('')}</tr>`).join('')}
+                                ${rowsHtml}
                             </tbody>
                         </table>
                     </div>
-                    ${footerSummary ? `<div class="mt-5 p-4 rounded-xl bg-teal-50 border border-teal-200 text-right font-black text-teal-900 text-sm sm:text-base">${esc(footerSummary)}</div>` : ''}
+                    ${footerSummary ? `<div class="mt-5 p-4 rounded-xl bg-amber-50 border border-amber-300 text-right font-black text-amber-900 text-sm sm:text-base">${esc(footerSummary)}</div>` : ''}
                 </div>
             `;
             const m = document.getElementById('preview-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
 
-        function openExcelPreviewModal(title, sheetName, metaRows, headers, rows, footerRow, onDownload) {
+        function openExcelPreviewModal(title, sheetName, metaRows, headers, rows, footerRow, onDownload, onShare) {
             document.getElementById('preview-kind-badge').textContent = 'EXCEL';
             document.getElementById('preview-kind-badge').className = 'px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-emerald-600 text-white shrink-0';
             document.getElementById('preview-modal-title').textContent = title;
             document.getElementById('preview-modal-sub').textContent = `Sayfa: ${sheetName} (${rows.length} Kayıt)`;
             document.getElementById('preview-download-btn').onclick = onDownload;
+            document.getElementById('preview-share-btn').onclick = onShare || onDownload;
 
             const allSheetRows = [...(metaRows || []), headers, ...rows, ...(footerRow ? [footerRow] : [])];
             const colCount = headers.length;
@@ -2913,13 +3065,28 @@
                                     const isHeader = rIdx === headerRowIdx;
                                     const isFooter = rIdx === footerRowIdx;
                                     const isMeta = rIdx < headerRowIdx;
-                                    const trCls = isHeader
-                                        ? 'bg-[#d1fae5] text-[#065f46] font-extrabold'
-                                        : (isFooter ? 'bg-[#ecfdf5] text-[#065f46] font-black' : (isMeta ? 'bg-slate-50 font-bold text-slate-700' : 'hover:bg-emerald-50/60'));
                                     return `
-                                    <tr class="${trCls}">
+                                    <tr class="${isMeta ? 'bg-slate-50 font-bold text-slate-700' : (isFooter ? 'bg-amber-100 text-amber-950 font-black' : '')}">
                                         <td class="border border-slate-300 bg-[#e5e7eb] text-slate-600 text-center font-bold py-1.5">${rIdx + 1}</td>
-                                        ${Array.from({ length: colCount }).map((_, cIdx) => `<td class="border border-slate-300 px-3 py-1.5 whitespace-nowrap">${esc(r[cIdx] !== undefined ? r[cIdx] : '')}</td>`).join('')}
+                                        ${Array.from({ length: colCount }).map((_, cIdx) => {
+                                            const val = r[cIdx] !== undefined ? r[cIdx] : '';
+                                            let tdCls = '';
+                                            if (isHeader) {
+                                                const hk = classifyHeaderColor(headers[cIdx] || '');
+                                                tdCls = hk === 'payment'
+                                                    ? 'bg-[#0369A1] text-white font-extrabold'
+                                                    : (hk === 'balance' ? 'bg-[#B45309] text-white font-extrabold'
+                                                    : (hk === 'debt' ? 'bg-[#BE123C] text-white font-extrabold' : 'bg-[#0F766E] text-white font-extrabold'));
+                                            } else if (!isMeta && !isFooter) {
+                                                const ck = classifyCellColor(headers[cIdx] || '', val);
+                                                tdCls = ck === 'nakit'
+                                                    ? 'bg-[#DCFCE7] text-[#166534] font-bold'
+                                                    : (ck === 'kart' ? 'bg-[#E0F2FE] text-[#0369A1] font-bold'
+                                                    : (ck === 'veresiye' ? 'bg-[#FFE4E6] text-[#BE123C] font-bold'
+                                                    : (ck === 'balance' ? 'bg-[#FEF3C7] text-[#92400E] font-extrabold' : '')));
+                                            }
+                                            return `<td class="border border-slate-300 px-3 py-1.5 whitespace-nowrap ${tdCls}">${esc(val)}</td>`;
+                                        }).join('')}
                                     </tr>`;
                                 }).join('')}
                             </tbody>
@@ -2940,14 +3107,135 @@
             m.classList.remove('flex');
         }
 
-        function buildExcelSheetFromData(metaRows, headers, rows, footerRow, colWidths, sheetName, fileName) {
-            const aoa = [...(metaRows || []), headers, ...rows, ...(footerRow ? [footerRow] : [])];
+        function createExcelBlobFromData(metaRows, headers, rows, footerRow, minWidths, sheetName) {
+            const mRows = metaRows || [];
+            const aoa = [...mRows, headers, ...rows, ...(footerRow ? [footerRow] : [])];
             const ws = XLSX.utils.aoa_to_sheet(aoa);
-            ws['!cols'] = colWidths.map(w => ({ wch: w }));
+
+            const colCount = headers.length;
+            const autoCols = [];
+            for (let c = 0; c < colCount; c++) {
+                let maxLen = String(headers[c] ?? '').length;
+                rows.forEach(r => {
+                    const len = String(r[c] ?? '').length;
+                    if (len > maxLen) maxLen = len;
+                });
+                if (footerRow && footerRow[c] !== undefined) {
+                    const fLen = String(footerRow[c] ?? '').length;
+                    if (fLen > maxLen) maxLen = fLen;
+                }
+                const minW = (minWidths && minWidths[c]) ? minWidths[c] : 10;
+                autoCols.push({ wch: Math.min(68, Math.max(minW, maxLen + 5)) });
+            }
+            ws['!cols'] = autoCols;
+
+            const headerRowIdx = mRows.length;
+            const footerRowIdx = footerRow ? aoa.length - 1 : -1;
+            const thinBorder = {
+                top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+                bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+                left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+                right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+            };
+
+            for (let r = 0; r < aoa.length; r++) {
+                for (let c = 0; c < colCount; c++) {
+                    const addr = XLSX.utils.encode_cell({ r, c });
+                    if (!ws[addr]) ws[addr] = { t: 's', v: '' };
+                    const val = ws[addr].v;
+
+                    if (r < headerRowIdx) {
+                        ws[addr].s = {
+                            font: { bold: true, color: { rgb: '0F172A' }, sz: 11 },
+                            fill: { fgColor: { rgb: 'F1F5F9' } },
+                            alignment: { vertical: 'center', horizontal: 'left' }
+                        };
+                    } else if (r === headerRowIdx) {
+                        const hk = classifyHeaderColor(headers[c] || '');
+                        const bg = hk === 'payment' ? '0369A1' : (hk === 'balance' ? 'B45309' : (hk === 'debt' ? 'BE123C' : '0F766E'));
+                        ws[addr].s = {
+                            font: { bold: true, color: { rgb: 'FFFFFF' }, sz: 11 },
+                            fill: { fgColor: { rgb: bg } },
+                            border: thinBorder,
+                            alignment: { vertical: 'center', horizontal: 'left' }
+                        };
+                    } else if (r === footerRowIdx) {
+                        ws[addr].s = {
+                            font: { bold: true, color: { rgb: '92400E' }, sz: 11 },
+                            fill: { fgColor: { rgb: 'FEF3C7' } },
+                            border: { ...thinBorder, top: { style: 'medium', color: { rgb: 'D97706' } } },
+                            alignment: { vertical: 'center', horizontal: 'left' }
+                        };
+                    } else {
+                        const ck = classifyCellColor(headers[c] || '', val);
+                        let bg = (r % 2 === 1) ? 'FFFFFF' : 'F8FAFC';
+                        let fg = '0F172A';
+                        let bold = false;
+                        if (ck === 'nakit') { bg = 'DCFCE7'; fg = '166534'; bold = true; }
+                        else if (ck === 'kart') { bg = 'E0F2FE'; fg = '0369A1'; bold = true; }
+                        else if (ck === 'veresiye') { bg = 'FFE4E6'; fg = 'BE123C'; bold = true; }
+                        else if (ck === 'balance') { bg = 'FEF3C7'; fg = '92400E'; bold = true; }
+                        ws[addr].s = {
+                            font: { bold, color: { rgb: fg }, sz: 10 },
+                            fill: { fgColor: { rgb: bg } },
+                            border: thinBorder,
+                            alignment: { vertical: 'center', horizontal: 'left' }
+                        };
+                    }
+                }
+            }
+
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, sheetName);
             const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-            downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fileName);
+            return new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        }
+
+        function buildExcelSheetFromData(metaRows, headers, rows, footerRow, minWidths, sheetName, fileName) {
+            const blob = createExcelBlobFromData(metaRows, headers, rows, footerRow, minWidths, sheetName);
+            downloadBlob(blob, fileName);
+        }
+
+        function applyColoredAutoTable(doc, headers, rows, footRow, startY, fontSize = 8.5, cellPadding = 2.5) {
+            doc.autoTable({
+                startY,
+                margin: { left: 10, right: 10 },
+                tableWidth: 'auto',
+                styles: { fontSize, cellPadding, textColor: [15, 23, 42] },
+                head: [headers.map(h => trClean(h))],
+                body: rows.map(r => r.map(c => trClean(c))),
+                foot: footRow ? [footRow.map(c => trClean(c))] : undefined,
+                headStyles: { fillColor: [15, 118, 110], textColor: [255, 255, 255], fontStyle: 'bold' },
+                footStyles: { fillColor: [254, 243, 199], textColor: [146, 64, 14], fontStyle: 'bold' },
+                didParseCell(data) {
+                    const hText = headers[data.column.index] || '';
+                    if (data.section === 'head') {
+                        const hk = classifyHeaderColor(hText);
+                        if (hk === 'payment') data.cell.styles.fillColor = [3, 105, 161];
+                        else if (hk === 'balance') data.cell.styles.fillColor = [180, 83, 9];
+                        else if (hk === 'debt') data.cell.styles.fillColor = [190, 18, 60];
+                    } else if (data.section === 'body') {
+                        const ck = classifyCellColor(hText, data.cell.raw || '');
+                        if (ck === 'nakit') {
+                            data.cell.styles.fillColor = [220, 252, 231];
+                            data.cell.styles.textColor = [22, 101, 52];
+                            data.cell.styles.fontStyle = 'bold';
+                        } else if (ck === 'kart') {
+                            data.cell.styles.fillColor = [224, 242, 254];
+                            data.cell.styles.textColor = [3, 105, 161];
+                            data.cell.styles.fontStyle = 'bold';
+                        } else if (ck === 'veresiye') {
+                            data.cell.styles.fillColor = [255, 228, 230];
+                            data.cell.styles.textColor = [190, 18, 60];
+                            data.cell.styles.fontStyle = 'bold';
+                        } else if (ck === 'balance') {
+                            data.cell.styles.fillColor = [254, 243, 199];
+                            data.cell.styles.textColor = [146, 64, 14];
+                            data.cell.styles.fontStyle = 'bold';
+                        }
+                    }
+                }
+            });
         }
 
         function exportKasaRangeExcel() {
@@ -2978,9 +3266,12 @@
             const headers = ['Tarih', 'Ürün', 'Müşteri Adı', 'Müşteri Tel', 'Birim Fiyat', 'Miktar', 'Nakliye', 'Vergi', 'Ödeme', 'Toplam'];
             const metaRows = [[`${acc.name} - Detaylı Satış Raporu`, s && e ? `${fmtDate(s)} - ${fmtDate(e)}` : 'Tüm Tarihler']];
             const footerRow = ['', '', '', '', '', '', '', '', 'GENEL TOPLAM:', plainTL(gTot)];
+            const makeBlob = () => createExcelBlobFromData(metaRows, headers, rows, footerRow, [13, 22, 22, 16, 14, 12, 12, 9, 12, 16], 'Satis_Raporu');
             openExcelPreviewModal(`${acc.name} - Detaylı Satış Raporu`, 'Satis_Raporu', metaRows, headers, rows, footerRow, () => {
-                buildExcelSheetFromData(metaRows, headers, rows, footerRow, [13, 22, 22, 16, 14, 12, 12, 9, 12, 16], 'Satis_Raporu', 'KasaDefter_Satis_Raporu.xlsx');
+                downloadBlob(makeBlob(), 'Satis_Raporu.xlsx');
                 showToast('Excel raporu indirildi!');
+            }, () => {
+                shareOrDownloadBlob(makeBlob(), 'Satis_Raporu.xlsx', `${acc.name} Satış Raporu`);
             });
         }
 
@@ -3022,25 +3313,21 @@
                 { label: 'Nakit / Kart', value: `${plainTL(nakitTot)} / ${plainTL(kartTot)}` },
                 { label: 'Veresiye', value: plainTL(verTot) }
             ];
-            openPdfPreviewModal(`${acc.name} - Detaylı Satış Raporu`, 'A4 Yatay PDF Çıktısı', infoLines, headers, rows, `Genel Toplam: ${plainTL(gTot)}`, () => {
+            const makePdfBlob = () => {
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
                 doc.setFontSize(15);
                 doc.text(trClean(`${acc.name} - Detayli Satis Raporu`), 10, 14);
                 doc.setFontSize(9);
                 doc.text(trClean(`Islem: ${rows.length} | Nakit: ${plainTL(nakitTot)} | Kart: ${plainTL(kartTot)} | Veresiye: ${plainTL(verTot)}`), 10, 20);
-                doc.autoTable({
-                    startY: 25,
-                    margin: { left: 10, right: 10 },
-                    tableWidth: 'auto',
-                    styles: { fontSize: 8.5, cellPadding: 2.5 },
-                    head: [headers.map(h => trClean(h))],
-                    body: rows.map(r => r.map(c => trClean(c))),
-                    foot: [['', '', '', '', '', '', '', 'GENEL TOPLAM:', plainTL(gTot)]],
-                    headStyles: { fillColor: [13, 148, 136] }
-                });
-                downloadBlob(doc.output('blob'), 'KasaDefter_Satis_Raporu.pdf');
+                applyColoredAutoTable(doc, headers, rows, ['', '', '', '', '', '', '', 'GENEL TOPLAM:', plainTL(gTot)], 25, 8.5, 2.5);
+                return doc.output('blob');
+            };
+            openPdfPreviewModal(`${acc.name} - Detaylı Satış Raporu`, 'A4 Yatay PDF Çıktısı', infoLines, headers, rows, `Genel Toplam: ${plainTL(gTot)}`, () => {
+                downloadBlob(makePdfBlob(), 'Satis_Raporu.pdf');
                 showToast('PDF raporu indirildi!');
+            }, () => {
+                shareOrDownloadBlob(makePdfBlob(), 'Satis_Raporu.pdf', `${acc.name} Satış Raporu`);
             });
         }
 
@@ -3057,9 +3344,12 @@
             const headers = ['No', 'Müşteri Adı', 'Telefon', 'İşlem', 'Toplam Borç', 'Toplam Ödeme', 'Güncel Bakiye'];
             const metaRows = [[`${acc.name} - Detaylı Cari Müşteri Listesi`, `Müşteri Sayısı: ${list.length}`]];
             const footerRow = ['', '', '', '', '', 'TOPLAM ALACAK:', plainTL(getTotalCariReceivable())];
+            const makeBlob = () => createExcelBlobFromData(metaRows, headers, rows, footerRow, [6, 26, 18, 10, 16, 16, 18], 'Cari_Liste');
             openExcelPreviewModal(`${acc.name} - Tüm Cari Listesi`, 'Cari_Liste', metaRows, headers, rows, footerRow, () => {
-                buildExcelSheetFromData(metaRows, headers, rows, footerRow, [6, 26, 18, 10, 16, 16, 18], 'Cari_Liste', 'KasaDefter_Cari_Listesi.xlsx');
+                downloadBlob(makeBlob(), 'Cari_Listesi.xlsx');
                 showToast('Cari listesi Excel indirildi!');
+            }, () => {
+                shareOrDownloadBlob(makeBlob(), 'Cari_Listesi.xlsx', `${acc.name} Cari Listesi`);
             });
         }
         function exportAllCustomersPDF() {
@@ -3077,23 +3367,19 @@
                 { label: 'İşletme', value: acc.name },
                 { label: 'Kayıtlı Müşteri', value: `${list.length} Kişi` }
             ];
-            openPdfPreviewModal(`${acc.name} - Tüm Cari Listesi`, `${list.length} Müşteri Detaylı Dökümü`, infoLines, headers, rows, `Toplam Alacak: ${plainTL(getTotalCariReceivable())}`, () => {
+            const makePdfBlob = () => {
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
                 doc.setFontSize(15);
                 doc.text(trClean(`${acc.name} - Detayli Cari Musteri Listesi`), 10, 14);
-                doc.autoTable({
-                    startY: 22,
-                    margin: { left: 10, right: 10 },
-                    tableWidth: 'auto',
-                    styles: { fontSize: 9, cellPadding: 3 },
-                    head: [headers.map(h => trClean(h))],
-                    body: rows.map(r => r.map(c => trClean(c))),
-                    foot: [['', '', '', '', '', 'TOPLAM ALACAK:', plainTL(getTotalCariReceivable())]],
-                    headStyles: { fillColor: [13, 148, 136] }
-                });
-                downloadBlob(doc.output('blob'), 'KasaDefter_Cari_Listesi.pdf');
+                applyColoredAutoTable(doc, headers, rows, ['', '', '', '', '', 'TOPLAM ALACAK:', plainTL(getTotalCariReceivable())], 22, 9, 3);
+                return doc.output('blob');
+            };
+            openPdfPreviewModal(`${acc.name} - Tüm Cari Listesi`, `${list.length} Müşteri Detaylı Dökümü`, infoLines, headers, rows, `Toplam Alacak: ${plainTL(getTotalCariReceivable())}`, () => {
+                downloadBlob(makePdfBlob(), 'Cari_Listesi.pdf');
                 showToast('Cari listesi PDF indirildi!');
+            }, () => {
+                shareOrDownloadBlob(makePdfBlob(), 'Cari_Listesi.pdf', `${acc.name} Cari Listesi`);
             });
         }
         function exportSingleCustomerExcel() {
@@ -3118,9 +3404,13 @@
                 [`Müşteri: ${cust.name}`, `Telefon: ${cust.phone || '-'}`, `Toplam Borç: ${plainTL(borc)}`, `Toplam Ödeme: ${plainTL(odeme)}`]
             ];
             const footerRow = ['', '', '', '', '', '', 'GÜNCEL BAKİYE:', plainTL(borc - odeme)];
+            const fileName = `${trClean(cust.name)}_Ekstre.xlsx`;
+            const makeBlob = () => createExcelBlobFromData(metaRows, headers, rows, footerRow, [13, 18, 24, 10, 14, 9, 22, 16], 'Ekstre');
             openExcelPreviewModal(`${cust.name} - Hesap Ekstresi`, 'Ekstre', metaRows, headers, rows, footerRow, () => {
-                buildExcelSheetFromData(metaRows, headers, rows, footerRow, [13, 18, 24, 10, 14, 9, 22, 16], 'Ekstre', `${trClean(cust.name)}_Ekstre.xlsx`);
+                downloadBlob(makeBlob(), fileName);
                 showToast('Müşteri ekstresi Excel indirildi!');
+            }, () => {
+                shareOrDownloadBlob(makeBlob(), fileName, `${cust.name} - Hesap Ekstresi`);
             });
         }
         function exportSingleCustomerPDF() {
@@ -3147,26 +3437,23 @@
                 { label: 'Toplam Borç', value: plainTL(borc) },
                 { label: 'Toplam Ödeme', value: plainTL(odeme) }
             ];
-            openPdfPreviewModal(`${cust.name} - Hesap Ekstresi`, `${acc.name} • Müşteri Hesap Dökümü`, infoLines, headers, rows, `Güncel Bakiye: ${plainTL(borc - odeme)}`, () => {
+            const fileName = `${trClean(cust.name)}_Ekstre.pdf`;
+            const makePdfBlob = () => {
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
                 doc.setFontSize(15);
                 doc.text(trClean(`${cust.name} - Hesap Ekstresi`), 10, 14);
                 doc.setFontSize(9.5);
                 doc.text(trClean(`Telefon: ${cust.phone || '-'} | Toplam Borc: ${plainTL(borc)} | Toplam Odeme: ${plainTL(odeme)}`), 10, 20);
-                doc.autoTable({
-                    startY: 25,
-                    margin: { left: 10, right: 10 },
-                    tableWidth: 'auto',
-                    styles: { fontSize: 8.5, cellPadding: 2.5 },
-                    head: [headers.map(h => trClean(h))],
-                    body: rows.map(r => r.map(c => trClean(c))),
-                    foot: [['', '', '', '', '', '', 'GUNCEL BAKIYE:', plainTL(borc - odeme)]],
-                    headStyles: { fillColor: [13, 148, 136] }
-                });
-                downloadBlob(doc.output('blob'), `${trClean(cust.name)}_Ekstre.pdf`);
+                applyColoredAutoTable(doc, headers, rows, ['', '', '', '', '', '', 'GUNCEL BAKIYE:', plainTL(borc - odeme)], 25, 8.5, 2.5);
+                return doc.output('blob');
+            };
+            openPdfPreviewModal(`${cust.name} - Hesap Ekstresi`, 'Müşteri Hesap Dökümü', infoLines, headers, rows, `Güncel Bakiye: ${plainTL(borc - odeme)}`, () => {
+                downloadBlob(makePdfBlob(), fileName);
                 showToast('Müşteri ekstresi PDF indirildi!');
-            });
+            }, () => {
+                shareOrDownloadBlob(makePdfBlob(), fileName, `${cust.name} - Hesap Ekstresi`);
+            }, 'Müşteri Hesap Ekstresi');
         }
 
         /* AYARLAR */
