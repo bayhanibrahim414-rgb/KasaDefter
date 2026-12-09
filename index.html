@@ -170,6 +170,16 @@
             font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
+        .safe-top-header {
+            padding-top: max(1.5rem, calc(env(safe-area-inset-top) + 1rem));
+        }
+        .safe-auth-pad {
+            padding-top: max(1.25rem, calc(env(safe-area-inset-top) + 0.75rem));
+            padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+        }
+        .safe-preview-bar {
+            padding-top: max(0.875rem, calc(env(safe-area-inset-top) + 0.5rem));
+        }
         .surface-card {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
@@ -293,24 +303,22 @@
         </div>
     </div>
 
-    <!-- TAM SAYFA PDF VE EXCEL ÖNİZLEME MODALI -->
+    <!-- TAM SAYFA PDF VE EXCEL ÖNİZLEME MODALI (İKONLU İNDİR & KAPAT) -->
     <div id="preview-modal" class="fixed inset-0 z-[125] hidden flex-col bg-slate-950/92 backdrop-blur-sm">
-        <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 border-b border-slate-800 shrink-0">
+        <div class="safe-preview-bar bg-slate-900 text-white px-4 sm:px-6 pb-3.5 flex items-center justify-between gap-3 border-b border-slate-800 shrink-0">
             <div class="min-w-0 flex items-center gap-2.5">
-                <span id="preview-kind-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-teal-600 text-white">ÖNİZLEME</span>
+                <span id="preview-kind-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-teal-600 text-white shrink-0">ÖNİZLEME</span>
                 <div class="min-w-0">
                     <div id="preview-modal-title" class="font-extrabold text-sm sm:text-base truncate">Rapor Önizleme</div>
                     <div id="preview-modal-sub" class="text-[11px] text-slate-400 truncate">İndirmeden önce verileri kontrol edin</div>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button type="button" id="preview-download-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md inline-flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                    <span id="preview-download-label">İndir</span>
+                <button type="button" id="preview-download-btn" title="İndir" aria-label="İndir" class="w-10 h-10 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:opacity-95 text-white shadow-md inline-flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 </button>
-                <button type="button" onclick="closePreviewModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                    <span>Kapat</span>
+                <button type="button" onclick="closePreviewModal()" title="Kapat" aria-label="Kapat" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 inline-flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
         </div>
@@ -319,96 +327,150 @@
         </div>
     </div>
 
-    <!-- GİRİŞ / KAYIT EKRANI -->
-    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-100 via-teal-50/50 to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-teal-950">
-        <div class="surface-card rounded-3xl w-full max-w-lg p-6 sm:p-10 relative">
-            <div class="flex items-center justify-end mb-4">
-                <button type="button" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl field-input text-xs font-bold inline-flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-                    <span>Tema</span>
-                </button>
-            </div>
+    <!-- GİRİŞ / KAYIT EKRANI (BİLGİSAYAR/TABLET VE MOBİL İÇİN AYRI TASARIM) -->
+    <div id="auth-screen" class="safe-auth-pad min-h-screen flex items-center justify-center px-4 sm:px-6 bg-gradient-to-br from-slate-100 via-teal-50/50 to-sky-50 dark:from-slate-950 dark:via-slate-900 dark:to-teal-950">
+        <div class="surface-card rounded-3xl w-full max-w-md md:max-w-4xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
 
-            <!-- ORTALANMIŞ LOGO VE KASADEFTER BAŞLIĞI -->
-            <div class="flex flex-col items-center text-center mb-7">
-                <div class="kd-logo-badge w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-500 via-emerald-500 to-sky-600 border border-white/25 flex items-center justify-center mb-3 shadow-lg">
-                    <svg class="w-full h-full p-2" viewBox="0 0 48 48" fill="none">
-                        <path d="M5 10c0-2.2 1.8-4 4-4h13v34H9c-2.2 0-4-1.8-4-4V10z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
-                        <path d="M24 6h15c2.2 0 4 1.8 4 4v26c0 2.2-1.8 4-4 4H24V6z" fill="rgba(15,23,42,0.35)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
-                        <line class="kd-line kd-line-1" x1="9" y1="14" x2="19" y2="14" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
-                        <line class="kd-line kd-line-2" x1="9" y1="20" x2="19" y2="20" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
-                        <line class="kd-line kd-line-3" x1="9" y1="26" x2="18" y2="26" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
-                        <line class="kd-line kd-line-4" x1="9" y1="32" x2="15" y2="32" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
-                        <g class="kd-pen">
-                            <path d="M14 29l7.5-7.5 2.5 2.5L16.5 31.5 13 32.5 14 29z" fill="#fbbf24" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round"/>
-                        </g>
-                        <rect x="27.5" y="10" width="12" height="5" rx="1.5" fill="#99f6e4" fill-opacity="0.85"/>
-                        <circle class="kd-key kd-key-1" cx="29.5" cy="20" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-2" cx="33.5" cy="20" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-3" cx="37.5" cy="20" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-4" cx="29.5" cy="25.5" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-5" cx="33.5" cy="25.5" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-6" cx="37.5" cy="25.5" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-7" cx="29.5" cy="31" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-8" cx="33.5" cy="31" r="1.45" fill="#ffffff"/>
-                        <circle class="kd-key kd-key-9" cx="37.5" cy="31" r="1.65" fill="#fbbf24"/>
-                    </svg>
+            <!-- BİLGİSAYAR VE TABLET SOL VİTRİN PANELİ -->
+            <div class="hidden md:flex md:col-span-6 flex-col justify-between p-8 lg:p-10 bg-gradient-to-br from-slate-950 via-teal-900 to-sky-900 text-white relative overflow-hidden">
+                <div class="flex flex-col items-center text-center pt-4">
+                    <div class="kd-logo-badge w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-500 via-emerald-500 to-sky-600 border border-white/25 flex items-center justify-center mb-4 shadow-xl">
+                        <svg class="w-full h-full p-2" viewBox="0 0 48 48" fill="none">
+                            <path d="M5 10c0-2.2 1.8-4 4-4h13v34H9c-2.2 0-4-1.8-4-4V10z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
+                            <path d="M24 6h15c2.2 0 4 1.8 4 4v26c0 2.2-1.8 4-4 4H24V6z" fill="rgba(15,23,42,0.35)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
+                            <line class="kd-line kd-line-1" x1="9" y1="14" x2="19" y2="14" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <line class="kd-line kd-line-2" x1="9" y1="20" x2="19" y2="20" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <line class="kd-line kd-line-3" x1="9" y1="26" x2="18" y2="26" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <line class="kd-line kd-line-4" x1="9" y1="32" x2="15" y2="32" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <g class="kd-pen">
+                                <path d="M14 29l7.5-7.5 2.5 2.5L16.5 31.5 13 32.5 14 29z" fill="#fbbf24" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round"/>
+                            </g>
+                            <rect x="27.5" y="10" width="12" height="5" rx="1.5" fill="#99f6e4" fill-opacity="0.85"/>
+                            <circle class="kd-key kd-key-1" cx="29.5" cy="20" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-2" cx="33.5" cy="20" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-3" cx="37.5" cy="20" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-4" cx="29.5" cy="25.5" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-5" cx="33.5" cy="25.5" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-6" cx="37.5" cy="25.5" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-7" cx="29.5" cy="31" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-8" cx="33.5" cy="31" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-9" cx="37.5" cy="31" r="1.65" fill="#fbbf24"/>
+                        </svg>
+                    </div>
+                    <div class="text-4xl font-black tracking-tight">Kasa<span class="text-amber-400">Defter</span></div>
+                    <p class="text-sm text-teal-100/85 font-semibold mt-2 max-w-xs">Günlük Satış, Stok & Veresiye Defteri</p>
                 </div>
-                <div class="text-3xl sm:text-4xl font-black tracking-tight">Kasa<span class="text-amber-500">Defter</span></div>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-semibold mt-1">Günlük Satış, Stok & Veresiye Defteri</p>
+
+                <div class="space-y-3 text-xs text-teal-100/90 pt-6 border-t border-white/15">
+                    <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span><span>Tüm cihazlardan aynı işletmeye anlık canlı erişim</span></div>
+                    <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span><span>Otomatik stok düşümü, veresiye takibi ve tahsilat</span></div>
+                    <div class="flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span><span>Müşteri detaylı birebir Excel & PDF rapor önizleme</span></div>
+                </div>
             </div>
 
-            <!-- GİRİŞ FORMU (Şirket adı listeden seçilmez, doğrudan yazılır) -->
-            <div id="auth-panel-login">
-                <form onsubmit="handleDirectLogin(event)" class="space-y-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">İşletme / Şirket Adı</label>
-                        <input id="login-company-name" type="text" required autocomplete="organization" placeholder="Şirket adını yazın..." class="field-input w-full px-4 py-3.5 rounded-xl text-sm font-semibold">
+            <!-- SAĞ PANEL (MOBİLDE TAM EKRAN MERKEZ) -->
+            <div class="md:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                <div class="flex items-center justify-end mb-4">
+                    <button type="button" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl field-input text-xs font-bold inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                        <span>Tema</span>
+                    </button>
+                </div>
+
+                <!-- MOBİL LOGO VE UYGULAMA ADI (ÜSTTE ORTALI) -->
+                <div class="flex md:hidden flex-col items-center text-center mb-6">
+                    <div class="kd-logo-badge w-20 h-20 rounded-2xl bg-gradient-to-br from-teal-500 via-emerald-500 to-sky-600 border border-white/25 flex items-center justify-center mb-3 shadow-lg">
+                        <svg class="w-full h-full p-2" viewBox="0 0 48 48" fill="none">
+                            <path d="M5 10c0-2.2 1.8-4 4-4h13v34H9c-2.2 0-4-1.8-4-4V10z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
+                            <path d="M24 6h15c2.2 0 4 1.8 4 4v26c0 2.2-1.8 4-4 4H24V6z" fill="rgba(15,23,42,0.35)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
+                            <line class="kd-line kd-line-1" x1="9" y1="14" x2="19" y2="14" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <line class="kd-line kd-line-2" x1="9" y1="20" x2="19" y2="20" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <line class="kd-line kd-line-3" x1="9" y1="26" x2="18" y2="26" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <line class="kd-line kd-line-4" x1="9" y1="32" x2="15" y2="32" stroke="#99f6e4" stroke-width="2" stroke-linecap="round"/>
+                            <g class="kd-pen">
+                                <path d="M14 29l7.5-7.5 2.5 2.5L16.5 31.5 13 32.5 14 29z" fill="#fbbf24" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round"/>
+                            </g>
+                            <rect x="27.5" y="10" width="12" height="5" rx="1.5" fill="#99f6e4" fill-opacity="0.85"/>
+                            <circle class="kd-key kd-key-1" cx="29.5" cy="20" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-2" cx="33.5" cy="20" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-3" cx="37.5" cy="20" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-4" cx="29.5" cy="25.5" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-5" cx="33.5" cy="25.5" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-6" cx="37.5" cy="25.5" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-7" cx="29.5" cy="31" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-8" cx="33.5" cy="31" r="1.45" fill="#ffffff"/>
+                            <circle class="kd-key kd-key-9" cx="37.5" cy="31" r="1.65" fill="#fbbf24"/>
+                        </svg>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">6 Haneli Şifre</label>
-                        <input id="login-pin" type="password" inputmode="numeric" maxlength="6" oninput="enforcePin(this)" required placeholder="••••••" class="field-input w-full px-4 py-3.5 rounded-xl text-center font-mono text-xl tracking-[0.5em]">
+                    <div class="text-3xl font-black tracking-tight">Kasa<span class="text-amber-500">Defter</span></div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">Günlük Satış, Stok & Veresiye Defteri</p>
+                </div>
+
+                <!-- 1. SEÇİM EKRANI (SADE VE RENKLİ GİRİŞ YAP / KAYIT OL) -->
+                <div id="auth-panel-menu" class="space-y-3.5">
+                    <div class="hidden md:block text-center mb-5">
+                        <h2 class="text-2xl font-black">Hoş Geldiniz</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Devam etmek için bir seçenek belirleyin.</p>
                     </div>
-                    <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-sky-600 hover:opacity-95 text-white font-bold text-sm shadow-md inline-flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                    <button type="button" onclick="showAuthPanel('login')" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-500 hover:opacity-95 text-white font-extrabold text-base shadow-lg shadow-teal-500/25 transition inline-flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
                         <span>Giriş Yap</span>
                     </button>
-                </form>
-
-                <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <button type="button" onclick="showAuthPanel('create')" class="w-full py-3 px-4 rounded-xl font-bold text-sm field-input hover:border-teal-500 transition inline-flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                        <span>Yeni İşletme Oluştur</span>
+                    <button type="button" onclick="showAuthPanel('create')" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:opacity-95 text-white font-extrabold text-base shadow-lg shadow-orange-500/25 transition inline-flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        <span>Kayıt Ol</span>
                     </button>
                 </div>
-            </div>
 
-            <!-- KAYIT FORMU (2 Adet Birbirini Doğrulayan Şifre Alanı) -->
-            <div id="auth-panel-create" class="hidden">
-                <button type="button" onclick="showAuthPanel('login')" class="text-sm font-semibold text-teal-600 mb-4 inline-flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                    <span>Girişe Dön</span>
-                </button>
-                <h2 class="text-xl font-extrabold mb-1">Yeni İşletme Aç</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">İşletme adını ve birbirini doğrulayan 6 haneli şifrenizi belirleyin.</p>
-                <form onsubmit="handleCreateAccount(event)" class="space-y-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">İşletme Adı</label>
-                        <input id="reg-name" type="text" required placeholder="Örn: Yıldız Market" class="field-input w-full px-4 py-3 rounded-xl text-sm font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">6 Haneli Şifre Belirle</label>
-                        <input id="reg-pin" type="password" inputmode="numeric" maxlength="6" oninput="enforcePin(this)" required placeholder="••••••" class="field-input w-full px-4 py-3 rounded-xl text-center font-mono text-lg tracking-[0.45em]">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Şifreyi Tekrar Girin (Doğrulama)</label>
-                        <input id="reg-pin-confirm" type="password" inputmode="numeric" maxlength="6" oninput="enforcePin(this)" required placeholder="••••••" class="field-input w-full px-4 py-3 rounded-xl text-center font-mono text-lg tracking-[0.45em]">
-                    </div>
-                    <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:opacity-95 text-white font-bold text-sm shadow-md inline-flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                        <span>Oluştur ve Giriş Yap</span>
+                <!-- 2. GİRİŞ YAP FORMU -->
+                <div id="auth-panel-login" class="hidden">
+                    <button type="button" onclick="showAuthPanel('menu')" class="text-sm font-bold text-teal-600 mb-4 inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Geri</span>
                     </button>
-                </form>
+                    <h2 class="text-xl font-extrabold mb-4">Giriş Yap</h2>
+                    <form onsubmit="handleDirectLogin(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">İşletme / Şirket Adı</label>
+                            <input id="login-company-name" type="text" required autocomplete="organization" placeholder="Şirket adını yazın..." class="field-input w-full px-4 py-3.5 rounded-xl text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">6 Haneli Şifre</label>
+                            <input id="login-pin" type="password" inputmode="numeric" maxlength="6" oninput="enforcePin(this)" required placeholder="••••••" class="field-input w-full px-4 py-3.5 rounded-xl text-center font-mono text-xl tracking-[0.5em]">
+                        </div>
+                        <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-500 hover:opacity-95 text-white font-extrabold text-sm shadow-md inline-flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                            <span>Giriş Yap</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 3. KAYIT OL FORMU (2 ŞİFRE DOĞRULAMA + KAYIT SONRASI GİRİŞE ATAR) -->
+                <div id="auth-panel-create" class="hidden">
+                    <button type="button" onclick="showAuthPanel('menu')" class="text-sm font-bold text-orange-600 mb-4 inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Geri</span>
+                    </button>
+                    <h2 class="text-xl font-extrabold mb-4">Kayıt Ol</h2>
+                    <form onsubmit="handleCreateAccount(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">İşletme / Şirket Adı Belirle</label>
+                            <input id="reg-name" type="text" required placeholder="Örn: Yıldız Market" class="field-input w-full px-4 py-3 rounded-xl text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">6 Haneli Şifre</label>
+                            <input id="reg-pin" type="password" inputmode="numeric" maxlength="6" oninput="enforcePin(this)" required placeholder="••••••" class="field-input w-full px-4 py-3 rounded-xl text-center font-mono text-lg tracking-[0.45em]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Şifre Doğrula</label>
+                            <input id="reg-pin-confirm" type="password" inputmode="numeric" maxlength="6" oninput="enforcePin(this)" required placeholder="••••••" class="field-input w-full px-4 py-3 rounded-xl text-center font-mono text-lg tracking-[0.45em]">
+                        </div>
+                        <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:opacity-95 text-white font-extrabold text-sm shadow-md inline-flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span>Kayıt Ol</span>
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -500,10 +562,10 @@
         </aside>
 
         <div class="flex-1 min-w-0 flex flex-col pb-20 lg:pb-10">
-            <header class="bg-gradient-to-r from-slate-950 via-teal-900 to-sky-900 text-white px-4 sm:px-6 lg:px-8 pt-5 pb-6 rounded-b-3xl lg:rounded-none shadow-lg">
+            <header class="safe-top-header bg-gradient-to-r from-slate-950 via-teal-900 to-sky-900 text-white px-4 sm:px-6 lg:px-8 pb-6 rounded-b-3xl lg:rounded-none shadow-lg">
                 <div class="max-w-7xl mx-auto">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div class="flex items-center gap-3 min-w-0">
+                    <div class="flex items-start sm:items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
                             <div class="lg:hidden kd-logo-badge w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 flex items-center justify-center shrink-0">
                                 <svg class="w-full h-full p-1.5" viewBox="0 0 48 48" fill="none">
                                     <path d="M5 10c0-2.2 1.8-4 4-4h13v34H9c-2.2 0-4-1.8-4-4V10z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
@@ -527,59 +589,58 @@
                                     <circle class="kd-key kd-key-9" cx="37.5" cy="31" r="1.65" fill="#fbbf24"/>
                                 </svg>
                             </div>
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <div class="flex flex-col items-start min-w-0">
-                                    <span id="welcome-banner" class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide whitespace-nowrap transition-all duration-700 ease-in-out block overflow-hidden">HOŞGELDİNİZ</span>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <h1 id="header-company-name" class="text-[11px] font-semibold text-teal-200 break-words whitespace-normal transition-all duration-700 ease-in-out origin-left">İşletme</h1>
+                                    <span id="welcome-banner" class="text-xl sm:text-3xl font-black text-amber-300 tracking-wide whitespace-nowrap transition-all duration-700 ease-in-out block overflow-hidden max-w-full">HOŞGELDİNİZ</span>
+                                    <div class="flex items-center gap-2 flex-wrap w-full min-w-0">
+                                        <h1 id="header-company-name" class="text-[11px] font-semibold text-teal-200 break-words whitespace-normal transition-all duration-700 ease-in-out origin-left max-w-full">İşletme</h1>
                                         <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/35 shrink-0">KasaDefter</span>
-
                                     </div>
                                 </div>
-                                <p id="header-date" class="text-xs text-teal-100/80 mt-0.5"></p>
+                                <p id="header-date" class="text-[11px] sm:text-xs text-teal-100/80 mt-0.5 break-words"></p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2 lg:hidden">
-                            <button type="button" onclick="openSettingsModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20" title="Ayarlar">
+                        <div class="flex items-center gap-2 lg:hidden shrink-0 pt-0.5">
+                            <button type="button" onclick="openSettingsModal()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 inline-flex items-center justify-center" title="Ayarlar" aria-label="Ayarlar">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
                             </button>
-                            <button type="button" onclick="requestLogout()" class="p-2 rounded-xl bg-white/10 hover:bg-rose-500/30" title="Çıkış">
+                            <button type="button" onclick="requestLogout()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-rose-500/35 inline-flex items-center justify-center" title="Çıkış" aria-label="Çıkış">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                             </button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        <div class="rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 p-4 shadow-md col-span-2 md:col-span-1">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+                        <div class="rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 p-3.5 sm:p-4 shadow-md col-span-2 md:col-span-1 min-w-0">
                             <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-50">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h6"/><circle cx="16.5" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
-                                <span>Bugünkü Kasa Cirosu</span>
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h6"/><circle cx="16.5" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+                                <span class="truncate">Bugünkü Kasa Cirosu</span>
                             </div>
-                            <div id="kpi-today-total" class="text-2xl font-black mt-1">₺0,00</div>
+                            <div id="kpi-today-total" class="text-xl sm:text-2xl font-black mt-1 break-words">₺0,00</div>
                         </div>
-                        <div class="rounded-2xl bg-gradient-to-br from-emerald-600/35 to-emerald-800/35 border border-emerald-400/40 p-3.5">
+                        <div class="rounded-2xl bg-gradient-to-br from-emerald-600/35 to-emerald-800/35 border border-emerald-400/40 p-3 sm:p-3.5 min-w-0">
                             <div class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-200">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
-                                <span>Nakit Kasa</span>
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                                <span class="truncate">Nakit Kasa</span>
                             </div>
-                            <div id="kpi-today-nakit" class="text-lg font-extrabold mt-0.5 text-emerald-50">₺0,00</div>
+                            <div id="kpi-today-nakit" class="text-base sm:text-lg font-extrabold mt-0.5 text-emerald-50 break-words">₺0,00</div>
                         </div>
-                        <div class="rounded-2xl bg-gradient-to-br from-sky-600/35 to-blue-800/35 border border-sky-400/40 p-3.5">
+                        <div class="rounded-2xl bg-gradient-to-br from-sky-600/35 to-blue-800/35 border border-sky-400/40 p-3 sm:p-3.5 min-w-0">
                             <div class="flex items-center gap-1.5 text-[11px] font-bold text-sky-200">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                                <span>Kart / POS</span>
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                <span class="truncate">Kart / POS</span>
                             </div>
-                            <div id="kpi-today-kart" class="text-lg font-extrabold mt-0.5 text-sky-50">₺0,00</div>
+                            <div id="kpi-today-kart" class="text-base sm:text-lg font-extrabold mt-0.5 text-sky-50 break-words">₺0,00</div>
                         </div>
-                        <div onclick="switchTab('cari')" class="cursor-pointer rounded-2xl bg-gradient-to-br from-rose-600/35 to-pink-800/35 border border-rose-400/45 p-3.5 hover:opacity-95 transition col-span-2 md:col-span-1">
-                            <div class="flex items-center justify-between">
-                                <span class="flex items-center gap-1.5 text-[11px] font-bold text-rose-200">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-                                    <span>Toplam Cari Alacak</span>
+                        <div onclick="switchTab('cari')" class="cursor-pointer rounded-2xl bg-gradient-to-br from-rose-600/35 to-pink-800/35 border border-rose-400/45 p-3 sm:p-3.5 hover:opacity-95 transition col-span-2 md:col-span-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="flex items-center gap-1.5 text-[11px] font-bold text-rose-200 min-w-0">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                                    <span class="truncate">Toplam Cari Alacak</span>
                                 </span>
-                                <span class="text-[10px] font-bold text-amber-300">Defter &rarr;</span>
+                                <span class="text-[10px] font-bold text-amber-300 shrink-0">Defter &rarr;</span>
                             </div>
-                            <div id="kpi-total-receivable" class="text-lg font-extrabold mt-0.5 text-rose-50">₺0,00</div>
+                            <div id="kpi-total-receivable" class="text-base sm:text-lg font-extrabold mt-0.5 text-rose-50 break-words">₺0,00</div>
                         </div>
                     </div>
                 </div>
@@ -617,11 +678,11 @@
                     <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
                         <div class="xl:col-span-9 space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-3">
-                                <div>
-                                    <h2 class="text-lg sm:text-xl font-extrabold text-teal-700 dark:text-teal-300">Bugünkü Şablon Ürünleri ve Satış</h2>
+                                <div class="min-w-0">
+                                    <h2 class="text-base sm:text-xl font-extrabold text-teal-700 dark:text-teal-300">Bugünkü Şablon Ürünleri ve Satış</h2>
                                     <p class="text-xs text-slate-500 dark:text-slate-400">Satışlar yalnızca şablon ürünlerinden yapılır; müşteri alanı sadece Veresiye seçilince açılır.</p>
                                 </div>
-                                <button type="button" onclick="switchTab('templates')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
+                                <button type="button" onclick="switchTab('templates')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5 shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                                     <span>Şablonlara Git</span>
                                 </button>
@@ -671,12 +732,12 @@
                                         <span>Gizle</span>
                                     </button>
                                 </div>
-                                <div id="cari-total-balance" class="text-3xl font-black">₺0,00</div>
+                                <div id="cari-total-balance" class="text-2xl sm:text-3xl font-black break-words">₺0,00</div>
                             </div>
 
                             <div class="flex gap-2">
-                                <input id="cari-search-input" type="text" oninput="renderCariList()" placeholder="Müşteri adı veya telefon ara..." class="field-input flex-1 px-4 py-2.5 rounded-xl text-sm">
-                                <button type="button" onclick="openCustomerModal()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shrink-0 inline-flex items-center gap-1.5">
+                                <input id="cari-search-input" type="text" oninput="renderCariList()" placeholder="Müşteri adı veya telefon ara..." class="field-input flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-sm">
+                                <button type="button" onclick="openCustomerModal()" class="px-3.5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shrink-0 inline-flex items-center gap-1.5">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
                                     <span>Müşteri</span>
                                 </button>
@@ -697,7 +758,7 @@
                                 </button>
                             </div>
 
-                            <div class="flex items-center justify-between text-xs">
+                            <div class="flex items-center justify-between text-xs gap-2 flex-wrap">
                                 <span class="font-bold text-slate-500">Müşteriler (<span id="cari-customer-count">0</span>)</span>
                                 <div class="flex gap-1.5">
                                     <button type="button" onclick="exportAllCustomersExcel()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold inline-flex items-center gap-1">
@@ -724,7 +785,7 @@
                             </div>
 
                             <div id="cari-detail-card" class="hidden space-y-4">
-                                <div class="surface-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-teal-500">
+                                <div class="surface-card rounded-3xl p-4 sm:p-6 border-t-4 border-t-teal-500">
                                     <button type="button" onclick="backToCariList()" class="lg:hidden text-xs font-bold text-teal-600 mb-3 inline-flex items-center gap-1">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
                                         <span>Müşteri Listesi</span>
@@ -734,35 +795,35 @@
                                             <div id="detail-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-sky-600 text-white font-black text-xl flex items-center justify-center shrink-0">M</div>
                                             <div class="min-w-0">
                                                 <div class="flex items-center gap-2 flex-wrap">
-                                                    <h2 id="detail-name" class="text-xl font-extrabold truncate">...</h2>
-                                                    <button type="button" onclick="openCustomerModal(true)" class="text-xs font-bold text-teal-600 hover:underline inline-flex items-center gap-1">
+                                                    <h2 id="detail-name" class="text-lg sm:text-xl font-extrabold break-words">...</h2>
+                                                    <button type="button" onclick="openCustomerModal(true)" class="text-xs font-bold text-teal-600 hover:underline inline-flex items-center gap-1 shrink-0">
                                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                                                         <span>Düzenle</span>
                                                     </button>
                                                 </div>
-                                                <p id="detail-phone" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                                                <p id="detail-phone" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words"></p>
                                             </div>
                                         </div>
                                         <div class="sm:text-right">
                                             <div class="text-[11px] font-bold uppercase text-slate-400">Güncel Bakiye</div>
-                                            <div id="detail-balance" class="text-2xl font-black">₺0,00</div>
+                                            <div id="detail-balance" class="text-xl sm:text-2xl font-black break-words">₺0,00</div>
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-2 gap-3 pt-4">
-                                        <button type="button" onclick="openCariTxModal('sale')" class="py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:opacity-95 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-4">
+                                        <button type="button" onclick="openCariTxModal('sale')" class="py-3 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5">
+                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                                             <span>Satış / Borç Ekle</span>
                                         </button>
-                                        <button type="button" onclick="openCariTxModal('payment')" class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+                                        <button type="button" onclick="openCariTxModal('payment')" class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5">
+                                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
                                             <span>Ödeme Al (Tahsilat)</span>
                                         </button>
                                     </div>
                                 </div>
 
-                                <div class="surface-card rounded-3xl p-5">
+                                <div class="surface-card rounded-3xl p-4 sm:p-5">
                                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                        <h3 class="font-extrabold text-base">Hesap Hareketleri (<span id="detail-tx-count">0</span>)</h3>
+                                        <h3 class="font-extrabold text-sm sm:text-base">Hesap Hareketleri (<span id="detail-tx-count">0</span>)</h3>
                                         <div class="flex gap-2">
                                             <button type="button" onclick="exportSingleCustomerExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1.5">
                                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M3 9h18M3 15h18"/></svg>
@@ -784,30 +845,30 @@
                 <!-- 3. ÜRÜN ŞABLONLARI -->
                 <section id="tab-templates" class="tab-view hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <h2 class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400">Hazır Ürün & Hizmet Şablonları</h2>
+                        <div class="min-w-0">
+                            <h2 class="text-base sm:text-xl font-extrabold text-amber-600 dark:text-amber-400">Hazır Ürün & Hizmet Şablonları</h2>
                             <p class="text-xs text-slate-500 dark:text-slate-400">Tüm ürünler yalnızca buradan oluşturulur; aynı ürün günde 1 kez kasaya eklenebilir.</p>
                         </div>
-                        <button type="button" onclick="applyAllTemplatesToday()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-sm shadow-sm inline-flex items-center gap-1.5">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <button type="button" onclick="applyAllTemplatesToday()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                             <span>Tümünü Bugünkü Kasaya Ekle</span>
                         </button>
                     </div>
 
-                    <form onsubmit="handleSaveTemplate(event)" class="surface-card rounded-3xl p-5 space-y-3 border-l-4 border-l-amber-500">
+                    <form onsubmit="handleSaveTemplate(event)" class="surface-card rounded-3xl p-4 sm:p-5 space-y-3 border-l-4 border-l-amber-500">
                         <input id="tpl-edit-id" type="hidden">
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                             <input id="tpl-name" type="text" required placeholder="Ürün / Hizmet Adı" class="field-input px-3.5 py-2.5 rounded-xl text-sm sm:col-span-2">
                             <input id="tpl-price" type="number" step="0.01" min="0" required placeholder="Birim Fiyat ₺" class="field-input px-3.5 py-2.5 rounded-xl text-sm">
                             <div class="flex gap-2">
-                                <select id="tpl-unit" class="field-input px-3 py-2.5 rounded-xl text-sm flex-1">
+                                <select id="tpl-unit" class="field-input px-3 py-2.5 rounded-xl text-sm flex-1 min-w-0">
                                     <option value="adet">Adet</option>
                                     <option value="kg">Kg</option>
                                 </select>
                                 <input id="tpl-stock" type="number" min="0" placeholder="Stok" class="field-input px-3.5 py-2.5 rounded-xl text-sm w-24">
                             </div>
                         </div>
-                        <div class="flex gap-2">
+                        <div class="flex gap-2 flex-wrap">
                             <button type="submit" id="tpl-submit-btn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
                                 <span>Şablonu Kaydet</span>
@@ -825,7 +886,7 @@
                 <!-- 4. GRAFİK & ANALİZ -->
                 <section id="tab-stats" class="tab-view hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <h2 class="text-lg sm:text-xl font-extrabold text-violet-600 dark:text-violet-400">Satış Grafikleri ve İşletme Analizi</h2>
+                        <h2 class="text-base sm:text-xl font-extrabold text-violet-600 dark:text-violet-400">Satış Grafikleri ve İşletme Analizi</h2>
                         <div class="flex gap-1.5 flex-wrap">
                             <button type="button" data-period="today" onclick="setStatsPeriod('today')" class="stat-period-btn px-3 py-1.5 rounded-xl text-xs font-bold border inline-flex items-center gap-1">Bugün</button>
                             <button type="button" data-period="7d" onclick="setStatsPeriod('7d')" class="stat-period-btn px-3 py-1.5 rounded-xl text-xs font-bold border inline-flex items-center gap-1">Son 7 Gün</button>
@@ -838,8 +899,8 @@
 
                 <!-- 5. GEÇMİŞ & RAPORLAR -->
                 <section id="tab-history" class="tab-view hidden space-y-4">
-                    <h2 class="text-lg sm:text-xl font-extrabold text-sky-600 dark:text-sky-400">Geçmiş Satış Detayları ve Raporlar</h2>
-                    <div class="surface-card rounded-3xl p-5 space-y-3 border-l-4 border-l-sky-500">
+                    <h2 class="text-base sm:text-xl font-extrabold text-sky-600 dark:text-sky-400">Geçmiş Satış Detayları ve Raporlar</h2>
+                    <div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3 border-l-4 border-l-sky-500">
                         <div class="font-bold text-sm">Tarih Aralığı Seç ve Önizle</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
@@ -851,13 +912,13 @@
                                 <input id="rep-end" type="date" class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm">
                             </div>
                         </div>
-                        <div class="grid grid-cols-2 gap-3 pt-1">
-                            <button type="button" onclick="exportKasaRangePDF()" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+                            <button type="button" onclick="exportKasaRangePDF()" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                                 <span>PDF Önizle & İndir</span>
                             </button>
-                            <button type="button" onclick="exportKasaRangeExcel()" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M3 9h18M3 15h18"/></svg>
+                            <button type="button" onclick="exportKasaRangeExcel()" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M3 9h18M3 15h18"/></svg>
                                 <span>Excel Önizle & İndir</span>
                             </button>
                         </div>
@@ -1032,10 +1093,10 @@
         const STORAGE_DB_KEY = 'kasadefter_db_v1';
         const STORAGE_THEME_KEY = 'kasadefter_theme_v1';
         const STORAGE_LAST_COMPANY_KEY = 'kasadefter_last_company_v1';
+        const STORAGE_MASK_KEY = 'kasadefter_mask_balances_v1';
         const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
         const CLIENT_INSTANCE_ID = 'cli_' + Math.random().toString(36).slice(2, 10);
 
-        // Firebase Realtime Database bilgilerinizi buraya yazın:
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyCAViHR1xtdWaW4PpTnn6Ehkvnj3NZ6sQ0",
             authDomain: "kasadefter-4b4a5.firebaseapp.com",
@@ -1138,7 +1199,7 @@
 
         function getAcc() { return store.accounts[activeAccountId] || null; }
 
-        /* FIREBASE YÖNETİMİ */
+        /* FİREBASE YÖNETİMİ */
         function initFirebase(cfg) {
             fbEnabled = false;
             fbDb = null;
@@ -1245,8 +1306,9 @@
             applyTheme(isDark ? 'light' : 'dark');
         }
 
-        /* AUTH */
+        /* AUTH (MENÜ -> GİRİŞ YAP / KAYIT OL) */
         function showAuthPanel(panel) {
+            document.getElementById('auth-panel-menu').classList.toggle('hidden', panel !== 'menu');
             document.getElementById('auth-panel-login').classList.toggle('hidden', panel !== 'login');
             document.getElementById('auth-panel-create').classList.toggle('hidden', panel !== 'create');
             if (panel === 'login') {
@@ -1342,7 +1404,7 @@
                 if (fbEnabled && fbDb) {
                     const snap = await fbDb.ref('kasadefter/companies/' + key).once('value');
                     if (snap.exists()) {
-                        return showToast('Bu isimde bir işletme Firebase üzerinde zaten kayıtlı!', 'error');
+                        return showToast('Bu isimde bir işletme zaten kayıtlı! Farklı bir ad girin.', 'error');
                     }
                 }
                 if (findLocalAccountByName(name)) {
@@ -1373,8 +1435,10 @@
                 document.getElementById('reg-name').value = '';
                 document.getElementById('reg-pin').value = '';
                 document.getElementById('reg-pin-confirm').value = '';
-                enterApp(id);
-                showToast('Yeni işletme oluşturuldu!');
+                document.getElementById('login-company-name').value = name;
+                document.getElementById('login-pin').value = '';
+                showAuthPanel('login');
+                showToast('Kayıt oluşturuldu! Şimdi şifrenizle giriş yapabilirsiniz.');
             } catch (err) {
                 showToast('Kayıt sırasında hata oluştu.', 'error');
             } finally {
@@ -1405,16 +1469,17 @@
             welcomeEl.style.opacity = '1';
             welcomeEl.style.transform = 'translateX(0)';
             welcomeEl.style.marginBottom = '2px';
-            hdrName.className = 'text-[11px] font-semibold text-teal-200 break-words whitespace-normal transition-all duration-700 ease-in-out origin-left';
+            hdrName.className = 'text-[11px] font-semibold text-teal-200 break-words whitespace-normal transition-all duration-700 ease-in-out origin-left max-w-full';
 
             welcomeTimer = setTimeout(() => {
                 welcomeEl.style.transform = 'translateX(-48px)';
                 welcomeEl.style.opacity = '0';
                 welcomeEl.style.maxHeight = '0px';
                 welcomeEl.style.marginBottom = '0px';
-                hdrName.className = 'text-lg sm:text-xl font-extrabold text-white break-words whitespace-normal transition-all duration-700 ease-in-out origin-left';
+                hdrName.className = 'text-base sm:text-xl font-extrabold text-white break-words whitespace-normal transition-all duration-700 ease-in-out origin-left max-w-full';
             }, 2000);
 
+            syncBalanceMaskUI();
             switchTab('kasa');
         }
 
@@ -1428,7 +1493,7 @@
                 document.getElementById('auth-screen').classList.remove('hidden');
                 document.getElementById('login-company-name').value = getLastCompanyName();
                 document.getElementById('login-pin').value = '';
-                showAuthPanel('login');
+                showAuthPanel('menu');
             });
         }
 
@@ -1494,7 +1559,7 @@
             document.getElementById('kpi-today-total').textContent = money(total);
             document.getElementById('kpi-today-nakit').textContent = money(nakit);
             document.getElementById('kpi-today-kart').textContent = money(kart);
-            document.getElementById('kpi-total-receivable').textContent = money(totalRec);
+            document.getElementById('kpi-total-receivable').textContent = maskBalances ? '₺ •••••' : money(totalRec);
 
             const debtorCount = Object.values(acc.customers || {}).filter(c => getCustomerBalance(c.id) > 0).length;
             ['sidebar-debt-badge', 'mob-debt-badge'].forEach(id => {
@@ -1788,12 +1853,12 @@
             const total = tx.total !== undefined ? Number(tx.total) : calcSaleLineTotal(tx.price, tx.qty, tx.shipping, tx.taxRate);
             document.getElementById('kasa-tx-title').textContent = `${prod.name} (${fmtDate(dayKey)})`;
             document.getElementById('kasa-tx-body').innerHTML = `
-                <div class="flex justify-between"><span>Müşteri:</span><b>${esc(tx.customer || 'Peşin Satış')}</b></div>
-                <div class="flex justify-between"><span>Miktar:</span><b>${tx.qty} ${tx.unit}</b></div>
-                <div class="flex justify-between"><span>Birim Fiyat:</span><b>${money(tx.price)}</b></div>
-                <div class="flex justify-between"><span>Vergi (%):</span><b>${tx.taxRate ? '%' + tx.taxRate : 'Yok'}</b></div>
-                <div class="flex justify-between"><span>Nakliye:</span><b>${tx.shipping ? money(tx.shipping) : 'Yok'}</b></div>
-                <div class="flex justify-between"><span>Ödeme:</span><b class="uppercase">${esc(tx.pay)} ${tx.wasVeresiye ? '<span class="text-emerald-600">(Ödeme Alındı)</span>' : ''}</b></div>
+                <div class="flex justify-between gap-2"><span>Müşteri:</span><b class="text-right break-words">${esc(tx.customer || 'Peşin Satış')}</b></div>
+                <div class="flex justify-between gap-2"><span>Miktar:</span><b>${tx.qty} ${tx.unit}</b></div>
+                <div class="flex justify-between gap-2"><span>Birim Fiyat:</span><b>${money(tx.price)}</b></div>
+                <div class="flex justify-between gap-2"><span>Vergi (%):</span><b>${tx.taxRate ? '%' + tx.taxRate : 'Yok'}</b></div>
+                <div class="flex justify-between gap-2"><span>Nakliye:</span><b>${tx.shipping ? money(tx.shipping) : 'Yok'}</b></div>
+                <div class="flex justify-between gap-2"><span>Ödeme:</span><b class="uppercase text-right">${esc(tx.pay)} ${tx.wasVeresiye ? '<span class="text-emerald-600">(Ödeme Alındı)</span>' : ''}</b></div>
                 <div class="flex justify-between text-base text-teal-600 font-black pt-2 border-t border-slate-200 dark:border-slate-800"><span>Toplam:</span><span>${money(total)}</span></div>
             `;
 
@@ -1948,11 +2013,11 @@
                 const matchingCusts = allCusts.filter(c => !qText || c.name.toLowerCase().includes(qText) || (c.phone && c.phone.includes(qText)));
 
                 return `
-                <div class="surface-card rounded-3xl p-4 flex flex-col gap-3 border-t-4 border-t-teal-500">
+                <div class="surface-card rounded-3xl p-4 flex flex-col gap-3 border-t-4 border-t-teal-500 min-w-0">
                     <div class="flex items-center justify-between gap-2 pb-2 border-b border-dashed border-slate-200 dark:border-slate-700">
-                        <div class="font-extrabold text-base truncate flex-1">${esc(p.name)}</div>
+                        <div class="font-extrabold text-sm sm:text-base truncate flex-1 min-w-0">${esc(p.name)}</div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${stockBadge}" title="Stok yalnızca Şablonlar alanından güncellenir">
+                            <div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-extrabold ${stockBadge}" title="Stok yalnızca Şablonlar alanından güncellenir">
                                 <span>Stok: ${p.stock !== '' && p.stock !== undefined ? p.stock : '∞'}</span>
                             </div>
                             <button type="button" onclick="deleteKasaProduct(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 text-xs font-bold inline-flex items-center gap-1">
@@ -1964,11 +2029,11 @@
 
                     ${!p.expanded ? `
                     <button type="button" onclick="toggleProductExpand(${idx})" class="w-full py-2.5 px-3.5 rounded-2xl bg-gradient-to-r from-teal-500/15 to-sky-500/15 hover:from-teal-500/25 hover:to-sky-500/25 border border-teal-500/30 flex items-center justify-between text-xs font-extrabold text-teal-700 dark:text-teal-300 transition">
-                        <span class="inline-flex items-center gap-1.5">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                            <span>Satış Gir ${d.price ? '(' + money(d.price) + ')' : ''}</span>
+                        <span class="inline-flex items-center gap-1.5 truncate">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            <span class="truncate">Satış Gir ${d.price ? '(' + money(d.price) + ')' : ''}</span>
                         </span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
                     </button>
                     ` : `
                     <div class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/70 space-y-2.5 border border-teal-500/25">
@@ -1980,17 +2045,17 @@
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+                        <div class="grid grid-cols-3 gap-1.5 text-[11px] sm:text-xs font-bold">
                             <button type="button" onclick="updateKasaDraft(${idx}, 'pay', 'nakit')" class="py-2 rounded-xl border inline-flex items-center justify-center gap-1 ${d.pay === 'nakit' ? 'bg-emerald-600 text-white border-emerald-600' : 'field-input'}">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
                                 <span>Nakit</span>
                             </button>
                             <button type="button" onclick="updateKasaDraft(${idx}, 'pay', 'kart')" class="py-2 rounded-xl border inline-flex items-center justify-center gap-1 ${d.pay === 'kart' ? 'bg-sky-600 text-white border-sky-600' : 'field-input'}">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                                 <span>Kart</span>
                             </button>
                             <button type="button" onclick="updateKasaDraft(${idx}, 'pay', 'veresiye')" class="py-2 rounded-xl border inline-flex items-center justify-center gap-1 ${d.pay === 'veresiye' ? 'bg-rose-600 text-white border-rose-600' : 'field-input'}">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
                                 <span>Veresiye</span>
                             </button>
                         </div>
@@ -2010,8 +2075,8 @@
                                         ? `<div class="px-3 py-2 text-[11px] text-rose-500 font-semibold">Kayıtlı müşteri yok. Cari sekmesinden ekleyin.</div>`
                                         : matchingCusts.slice(0, 6).map(c => `
                                             <button type="button" onclick="selectDraftCustomer(${idx}, '${c.id}')" class="w-full text-left px-3 py-1.5 text-xs hover:bg-teal-500/15 flex items-center justify-between border-b border-slate-200/60 dark:border-slate-700/60 last:border-b-0">
-                                                <span class="font-bold">${esc(c.name)}</span>
-                                                <span class="text-[10px] text-slate-400">${esc(c.phone || '')}</span>
+                                                <span class="font-bold truncate">${esc(c.name)}</span>
+                                                <span class="text-[10px] text-slate-400 shrink-0 ml-2">${esc(c.phone || '')}</span>
                                             </button>
                                         `).join('')
                                     }
@@ -2022,24 +2087,24 @@
                         ` : ''}
 
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" step="0.01" value="${d.price}" oninput="updateKasaDraft(${idx}, 'price', this.value)" placeholder="Fiyat ₺" class="field-input px-3 py-2 rounded-xl text-sm font-bold">
-                            <div class="flex items-center field-input rounded-xl overflow-hidden">
-                                <select onchange="updateKasaDraft(${idx}, 'unit', this.value)" class="bg-transparent text-xs font-bold px-1.5 outline-none">
+                            <input type="number" step="0.01" value="${d.price}" oninput="updateKasaDraft(${idx}, 'price', this.value)" placeholder="Fiyat ₺" class="field-input px-3 py-2 rounded-xl text-sm font-bold min-w-0">
+                            <div class="flex items-center field-input rounded-xl overflow-hidden min-w-0">
+                                <select onchange="updateKasaDraft(${idx}, 'unit', this.value)" class="bg-transparent text-xs font-bold px-1.5 outline-none shrink-0">
                                     <option value="adet" ${d.unit !== 'kg' ? 'selected' : ''}>Adet</option>
                                     <option value="kg" ${d.unit === 'kg' ? 'selected' : ''}>Kg</option>
                                 </select>
-                                <button type="button" onclick="stepKasaQty(${idx}, -1)" class="px-2 py-1.5 font-bold">-</button>
-                                <input id="kasa-qty-${idx}" type="number" step="any" min="0" value="${d.qty !== undefined ? d.qty : 0}" oninput="updateKasaDraft(${idx}, 'qty', this.value)" class="w-full text-center bg-transparent text-sm font-bold outline-none">
-                                <button type="button" onclick="stepKasaQty(${idx}, 1)" class="px-2 py-1.5 font-bold">+</button>
+                                <button type="button" onclick="stepKasaQty(${idx}, -1)" class="px-2 py-1.5 font-bold shrink-0">-</button>
+                                <input id="kasa-qty-${idx}" type="number" step="any" min="0" value="${d.qty !== undefined ? d.qty : 0}" oninput="updateKasaDraft(${idx}, 'qty', this.value)" class="w-full min-w-0 text-center bg-transparent text-sm font-bold outline-none">
+                                <button type="button" onclick="stepKasaQty(${idx}, 1)" class="px-2 py-1.5 font-bold shrink-0">+</button>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" value="${d.shipping || ''}" oninput="updateKasaDraft(${idx}, 'shipping', this.value)" placeholder="+ Nakliye ₺" class="field-input px-2.5 py-1.5 rounded-lg text-xs">
-                            <input type="number" min="0" max="100" step="0.1" value="${d.taxRate || ''}" oninput="updateKasaDraft(${idx}, 'taxRate', this.value)" placeholder="Vergi %" class="field-input px-2.5 py-1.5 rounded-lg text-xs">
+                            <input type="number" value="${d.shipping || ''}" oninput="updateKasaDraft(${idx}, 'shipping', this.value)" placeholder="+ Nakliye ₺" class="field-input px-2.5 py-1.5 rounded-lg text-xs min-w-0">
+                            <input type="number" min="0" max="100" step="0.1" value="${d.taxRate || ''}" oninput="updateKasaDraft(${idx}, 'taxRate', this.value)" placeholder="Vergi %" class="field-input px-2.5 py-1.5 rounded-lg text-xs min-w-0">
                         </div>
 
-                        <div class="flex items-center justify-between pt-1">
+                        <div class="flex items-center justify-between pt-1 gap-2">
                             <span class="text-xs font-bold text-slate-500">Vergi Dahil Toplam:</span>
                             <span id="kasa-draft-total-${idx}" class="font-black text-base text-teal-600">${money(draftTotal)}</span>
                         </div>
@@ -2056,7 +2121,7 @@
                             const dot = tx.pay === 'kart' ? 'bg-sky-500' : (tx.pay === 'veresiye' ? 'bg-rose-500' : 'bg-emerald-500');
                             const tot = tx.total !== undefined ? Number(tx.total) : calcSaleLineTotal(tx.price, tx.qty, tx.shipping, tx.taxRate);
                             return `
-                            <div onclick="openKasaTxModal('${tKey}', ${idx}, ${tIdx})" class="cursor-pointer flex items-center justify-between px-3 py-1.5 rounded-xl field-input text-xs hover:border-teal-500">
+                            <div onclick="openKasaTxModal('${tKey}', ${idx}, ${tIdx})" class="cursor-pointer flex items-center justify-between px-3 py-1.5 rounded-xl field-input text-xs hover:border-teal-500 gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
                                     <span class="w-2 h-2 rounded-full ${dot} shrink-0"></span>
                                     <span class="font-bold truncate">${esc(tx.customer || tx.pay.toUpperCase())}</span>
@@ -2069,10 +2134,19 @@
             }).join('');
         }
 
-        /* 2. CARİ & VERESİYE DEFTERİ */
+        /* 2. CARİ & VERESİYE DEFTERİ (KALICI GİZLEME) */
+        function syncBalanceMaskUI() {
+            const btn = document.getElementById('balance-mask-btn');
+            if (btn) {
+                const sp = btn.querySelector('span');
+                if (sp) sp.textContent = maskBalances ? 'Göster' : 'Gizle';
+            }
+            refreshAllKPIs();
+        }
         function toggleBalanceMask() {
             maskBalances = !maskBalances;
-            document.getElementById('balance-mask-btn').querySelector('span').textContent = maskBalances ? 'Göster' : 'Gizle';
+            try { localStorage.setItem(STORAGE_MASK_KEY, maskBalances ? '1' : '0'); } catch (e) {}
+            syncBalanceMaskUI();
             renderCariList();
         }
         function setCariFilter(f) {
@@ -2085,6 +2159,7 @@
         }
 
         function renderCari() {
+            syncBalanceMaskUI();
             renderCariList();
             syncCariPanes();
             if (selectedCariCustomerId) renderCariDetail();
@@ -2165,7 +2240,7 @@
             document.getElementById('detail-phone').textContent = cust.phone ? `Tel: ${cust.phone}` : 'Telefon belirtilmemiş';
             const balEl = document.getElementById('detail-balance');
             balEl.textContent = money(bal);
-            balEl.className = `text-2xl font-black ${bal > 0 ? 'text-rose-500' : (bal < 0 ? 'text-emerald-500' : '')}`;
+            balEl.className = `text-xl sm:text-2xl font-black break-words ${bal > 0 ? 'text-rose-500' : (bal < 0 ? 'text-emerald-500' : '')}`;
 
             const txs = Object.values(acc.cariTxs || {})
                 .filter(t => t.customerId === cust.id)
@@ -2191,7 +2266,7 @@
                                 ${isSale ? `${t.qty} × ${money(t.price)}${t.taxRate ? ` • %${t.taxRate} Vergi` : ''}${t.location ? ' • ' + esc(t.location) : ''}` : `Ödeme Şekli: ${esc(t.paymentType || 'Nakit')}`} • ${fmtDate(t.date)}
                             </div>
                         </div>
-                        <div class="font-black text-base shrink-0 ${isSale ? 'text-rose-600' : 'text-emerald-600'}">${isSale ? '+' : '-'}${money(t.amount)}</div>
+                        <div class="font-black text-sm sm:text-base shrink-0 ${isSale ? 'text-rose-600' : 'text-emerald-600'}">${isSale ? '+' : '-'}${money(t.amount)}</div>
                     </div>
                     <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
                         <button type="button" onclick="openCariTxModal('${t.type}', '${t.id}')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold inline-flex items-center gap-1">
@@ -2325,11 +2400,9 @@
             else document.getElementById('cari-tx-amount').value = '';
         }
 
-        // CARİ SATIŞI TARİHE GÖRE KASA İLE EŞİTLEME (Tahsilatlar ürün satışı olarak kasaya eklenmez!)
         function syncCariToKasaDay(tx, custName) {
             const acc = getAcc();
 
-            // Önce varsa eski bağlı kasa kaydını kaldır
             if (tx.linkedKasa) {
                 const oldDayProds = getDayProds(tx.linkedKasa.dayKey);
                 const oldProd = oldDayProds.find(p => p.id === tx.linkedKasa.prodId);
@@ -2639,9 +2712,9 @@
 
             container.innerHTML = `
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="surface-card rounded-2xl p-4 border-l-4 border-l-violet-500"><div class="text-xs font-bold text-slate-500">DÖNEM CİROSU</div><div class="text-2xl font-black text-violet-600 mt-1">${money(rev)}</div></div>
-                    <div class="surface-card rounded-2xl p-4 border-l-4 border-l-teal-500"><div class="text-xs font-bold text-slate-500">SATIŞ ADEDİ</div><div class="text-2xl font-black mt-1">${count} İşlem</div></div>
-                    <div class="surface-card rounded-2xl p-4 border-l-4 border-l-amber-500"><div class="text-xs font-bold text-slate-500">ORTALAMA SEPET</div><div class="text-2xl font-black text-amber-500 mt-1">${money(rev / count)}</div></div>
+                    <div class="surface-card rounded-2xl p-4 border-l-4 border-l-violet-500"><div class="text-xs font-bold text-slate-500">DÖNEM CİROSU</div><div class="text-xl sm:text-2xl font-black text-violet-600 mt-1 break-words">${money(rev)}</div></div>
+                    <div class="surface-card rounded-2xl p-4 border-l-4 border-l-teal-500"><div class="text-xs font-bold text-slate-500">SATIŞ ADEDİ</div><div class="text-xl sm:text-2xl font-black mt-1">${count} İşlem</div></div>
+                    <div class="surface-card rounded-2xl p-4 border-l-4 border-l-amber-500"><div class="text-xs font-bold text-slate-500">ORTALAMA SEPET</div><div class="text-xl sm:text-2xl font-black text-amber-500 mt-1 break-words">${money(rev / count)}</div></div>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <div class="surface-card rounded-3xl p-5 overflow-x-auto">
@@ -2657,7 +2730,7 @@
                 </div>
                 <div class="surface-card rounded-3xl p-5 space-y-2.5">
                     <h3 class="font-extrabold text-sm">En Çok Ciro Getiren Ürünler</h3>
-                    ${topProds.map(([n, v]) => `<div><div class="flex justify-between text-xs font-bold mb-1"><span>${esc(n)}</span><span>${money(v)}</span></div><div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-violet-500" style="width:${Math.round((v/maxP)*100)}%"></div></div></div>`).join('')}
+                    ${topProds.map(([n, v]) => `<div><div class="flex justify-between text-xs font-bold mb-1 gap-2"><span class="truncate">${esc(n)}</span><span class="shrink-0">${money(v)}</span></div><div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-violet-500" style="width:${Math.round((v/maxP)*100)}%"></div></div></div>`).join('')}
                 </div>
             `;
         }
@@ -2692,14 +2765,14 @@
                             : `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 text-[10px] font-bold">NAKİT${tx.wasVeresiye ? ' (Tahsil)' : ''}</span>`);
                     rowsHtml.push(`
                         <div onclick="openKasaTxModal('${d}', ${pIdx}, ${tIdx})" class="cursor-pointer p-3 rounded-xl field-input flex flex-wrap items-center justify-between gap-2 text-xs hover:border-teal-500">
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-extrabold text-sm">${esc(p.name || 'Ürün')}</span>
+                                    <span class="font-extrabold text-sm break-words">${esc(p.name || 'Ürün')}</span>
                                     ${payBadge}
                                 </div>
-                                <div class="text-slate-500 mt-0.5">${tx.customer ? 'Müşteri: <b>' + esc(tx.customer) + '</b> • ' : ''}${tx.qty} ${tx.unit} × ${money(tx.price)}${tx.taxRate ? ' • %' + tx.taxRate + ' Vergi' : ''}${tx.shipping ? ' • Nakliye: ' + money(tx.shipping) : ''}</div>
+                                <div class="text-slate-500 mt-0.5 break-words">${tx.customer ? 'Müşteri: <b>' + esc(tx.customer) + '</b> • ' : ''}${tx.qty} ${tx.unit} × ${money(tx.price)}${tx.taxRate ? ' • %' + tx.taxRate + ' Vergi' : ''}${tx.shipping ? ' • Nakliye: ' + money(tx.shipping) : ''}</div>
                             </div>
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 shrink-0">
                                 <span class="font-black text-sm">${money(tot)}</span>
                                 <span class="text-[11px] font-bold text-teal-600">İşlem &rarr;</span>
                             </div>
@@ -2710,11 +2783,11 @@
                 return `
                 <div class="surface-card rounded-2xl p-4 space-y-3 border-l-4 border-l-sky-500">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div>
+                        <div class="min-w-0 flex-1">
                             <div class="font-extrabold text-sm">${fmtDate(d)}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">${cnt} İşlem • <span class="text-emerald-600 font-bold">Nakit: ${money(dNakit)}</span> • <span class="text-sky-600 font-bold">Kart: ${money(dKart)}</span> • <span class="text-rose-600 font-bold">Veresiye: ${money(dVer)}</span></div>
+                            <div class="text-xs text-slate-500 mt-0.5 break-words">${cnt} İşlem • <span class="text-emerald-600 font-bold">Nakit: ${money(dNakit)}</span> • <span class="text-sky-600 font-bold">Kart: ${money(dKart)}</span> • <span class="text-rose-600 font-bold">Veresiye: ${money(dVer)}</span></div>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <span class="font-black text-teal-600 text-base">${money(dTot)}</span>
                             <button type="button" onclick="exportKasaDayPDF('${d}')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold inline-flex items-center gap-1">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -2731,7 +2804,7 @@
             }).join('');
         }
 
-        /* AYRI EXCEL VE PDF ÖNİZLEME MOTORU */
+        /* DETAYLI EXCEL VE PDF ÖNİZLEME + BİREBİR İNDİRME MOTORU */
         function trClean(s) {
             return String(s || '').replace(/Ğ/g,'G').replace(/ğ/g,'g').replace(/Ü/g,'U').replace(/ü/g,'u').replace(/Ş/g,'S').replace(/ş/g,'s').replace(/İ/g,'I').replace(/ı/g,'i').replace(/Ö/g,'O').replace(/ö/g,'o').replace(/Ç/g,'C').replace(/ç/g,'c');
         }
@@ -2752,86 +2825,103 @@
             return s;
         }
 
-        function openPdfPreviewModal(title, subtitle, headers, rows, footerSummary, onDownload) {
-            document.getElementById('preview-kind-badge').textContent = 'PDF ÖNİZLEME';
-            document.getElementById('preview-kind-badge').className = 'px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-rose-600 text-white';
+        function getCustomerPhoneForTx(acc, tx) {
+            if (!acc || !acc.customers) return '-';
+            if (tx.customerId && acc.customers[tx.customerId]) return acc.customers[tx.customerId].phone || '-';
+            if (tx.customer) {
+                const found = Object.values(acc.customers).find(c => c.name.toLowerCase() === tx.customer.toLowerCase());
+                if (found) return found.phone || '-';
+            }
+            return '-';
+        }
+
+        function openPdfPreviewModal(title, subtitle, infoLines, headers, rows, footerSummary, onDownload) {
+            document.getElementById('preview-kind-badge').textContent = 'PDF';
+            document.getElementById('preview-kind-badge').className = 'px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-rose-600 text-white shrink-0';
             document.getElementById('preview-modal-title').textContent = title;
             document.getElementById('preview-modal-sub').textContent = subtitle;
-            document.getElementById('preview-download-label').textContent = 'PDF İndir';
             document.getElementById('preview-download-btn').onclick = onDownload;
+
+            const infoHtml = (infoLines && infoLines.length)
+                ? `<div class="mb-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700">${infoLines.map(l => `<div><b class="text-slate-900">${esc(l.label)}:</b> ${esc(l.value)}</div>`).join('')}</div>`
+                : '';
 
             const box = document.getElementById('preview-render-box');
             box.innerHTML = `
-                <div class="bg-white text-slate-900 rounded-xl shadow-2xl p-6 sm:p-10 w-full">
-                    <div class="mb-6 pb-4 border-b-2 border-teal-700 flex flex-wrap justify-between items-end gap-2">
+                <div class="bg-white text-slate-900 rounded-xl shadow-2xl p-4 sm:p-8 w-full">
+                    <div class="mb-5 pb-4 border-b-2 border-teal-700 flex flex-wrap justify-between items-end gap-2">
                         <div>
-                            <h2 class="text-2xl font-black text-teal-800">${esc(title)}</h2>
-                            <p class="text-sm text-slate-500 mt-1">${esc(subtitle)}</p>
+                            <h2 class="text-xl sm:text-2xl font-black text-teal-800">${esc(title)}</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1">${esc(subtitle)}</p>
                         </div>
-                        <span class="text-xs font-bold text-slate-400">KasaDefter • A4 Belge Görünümü</span>
+                        <span class="text-xs font-bold text-slate-400">KasaDefter • A4 PDF Önizleme</span>
                     </div>
-                    <table class="w-full border-collapse text-sm">
-                        <thead>
-                            <tr class="bg-teal-700 text-white">
-                                ${headers.map(h => `<th class="border border-teal-800 px-3.5 py-2.5 text-left font-bold">${esc(h)}</th>`).join('')}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${rows.map(r => `<tr class="even:bg-slate-50">${r.map(c => `<td class="border border-slate-300 px-3.5 py-2.5">${esc(c)}</td>`).join('')}</tr>`).join('')}
-                        </tbody>
-                    </table>
-                    ${footerSummary ? `<div class="mt-6 p-4 rounded-xl bg-teal-50 border border-teal-200 text-right font-black text-teal-900 text-base">${esc(footerSummary)}</div>` : ''}
+                    ${infoHtml}
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-teal-700 text-white">
+                                    ${headers.map(h => `<th class="border border-teal-800 px-3 py-2 text-left font-bold whitespace-nowrap">${esc(h)}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rows.map(r => `<tr class="even:bg-slate-50">${r.map(c => `<td class="border border-slate-300 px-3 py-2 whitespace-nowrap">${esc(c)}</td>`).join('')}</tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ${footerSummary ? `<div class="mt-5 p-4 rounded-xl bg-teal-50 border border-teal-200 text-right font-black text-teal-900 text-sm sm:text-base">${esc(footerSummary)}</div>` : ''}
                 </div>
             `;
             const m = document.getElementById('preview-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
         }
 
-        function openExcelPreviewModal(title, sheetName, headers, rows, footerSummary, onDownload) {
-            document.getElementById('preview-kind-badge').textContent = 'EXCEL ÖNİZLEME';
-            document.getElementById('preview-kind-badge').className = 'px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-emerald-600 text-white';
+        function openExcelPreviewModal(title, sheetName, metaRows, headers, rows, footerRow, onDownload) {
+            document.getElementById('preview-kind-badge').textContent = 'EXCEL';
+            document.getElementById('preview-kind-badge').className = 'px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-emerald-600 text-white shrink-0';
             document.getElementById('preview-modal-title').textContent = title;
-            document.getElementById('preview-modal-sub').textContent = `Çalışma Sayfası: ${sheetName}`;
-            document.getElementById('preview-download-label').textContent = 'Excel (.xlsx) İndir';
+            document.getElementById('preview-modal-sub').textContent = `Sayfa: ${sheetName} (${rows.length} Kayıt)`;
             document.getElementById('preview-download-btn').onclick = onDownload;
+
+            const allSheetRows = [...(metaRows || []), headers, ...rows, ...(footerRow ? [footerRow] : [])];
+            const colCount = headers.length;
+            const headerRowIdx = (metaRows || []).length;
+            const footerRowIdx = footerRow ? allSheetRows.length - 1 : -1;
 
             const box = document.getElementById('preview-render-box');
             box.innerHTML = `
                 <div class="bg-white text-slate-900 rounded-xl shadow-2xl overflow-hidden border border-slate-400 w-full">
                     <div class="bg-[#1D6F42] text-white px-4 py-2.5 flex items-center justify-between text-xs font-bold">
-                        <span>Microsoft Excel Tablo Önizlemesi — ${esc(title)}</span>
-                        <span>${rows.length} Satır</span>
+                        <span class="truncate">${esc(title)}</span>
+                        <span class="shrink-0 ml-2">${rows.length} Satır</span>
                     </div>
                     <div class="bg-[#f3f4f6] border-b border-slate-300 px-3 py-1.5 flex items-center gap-2 text-xs text-slate-600 font-mono">
                         <span class="px-2 py-0.5 bg-white border border-slate-300 rounded font-bold text-slate-700">A1</span>
                         <span class="text-emerald-700 font-bold italic">fx</span>
-                        <span class="truncate">${esc(headers.join(' | '))}</span>
+                        <span class="truncate">${esc(allSheetRows[0] ? allSheetRows[0].filter(Boolean).join(' | ') : '')}</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full border-collapse text-xs font-sans">
                             <thead>
                                 <tr class="bg-[#e5e7eb] text-slate-600">
                                     <th class="border border-slate-300 w-10 py-1.5 text-center font-bold"></th>
-                                    ${headers.map((_, idx) => `<th class="border border-slate-300 px-3 py-1.5 text-center font-bold">${colLetter(idx)}</th>`).join('')}
-                                </tr>
-                                <tr class="bg-[#d1fae5] text-[#065f46]">
-                                    <td class="border border-slate-300 bg-[#e5e7eb] text-slate-600 text-center font-bold py-2">1</td>
-                                    ${headers.map(h => `<th class="border border-slate-300 px-3 py-2 text-left font-extrabold">${esc(h)}</th>`).join('')}
+                                    ${Array.from({ length: colCount }).map((_, idx) => `<th class="border border-slate-300 px-3 py-1.5 text-center font-bold">${colLetter(idx)}</th>`).join('')}
                                 </tr>
                             </thead>
                             <tbody>
-                                ${rows.map((r, rIdx) => `
-                                    <tr class="hover:bg-emerald-50/60">
-                                        <td class="border border-slate-300 bg-[#e5e7eb] text-slate-600 text-center font-bold py-1.5">${rIdx + 2}</td>
-                                        ${r.map(c => `<td class="border border-slate-300 px-3 py-1.5 whitespace-nowrap">${esc(c)}</td>`).join('')}
-                                    </tr>
-                                `).join('')}
-                                ${footerSummary ? `
-                                    <tr class="bg-[#ecfdf5] font-black text-[#065f46]">
-                                        <td class="border border-slate-300 bg-[#e5e7eb] text-slate-600 text-center font-bold py-2">${rows.length + 2}</td>
-                                        <td colspan="${headers.length}" class="border border-slate-300 px-3 py-2 text-right">${esc(footerSummary)}</td>
-                                    </tr>
-                                ` : ''}
+                                ${allSheetRows.map((r, rIdx) => {
+                                    const isHeader = rIdx === headerRowIdx;
+                                    const isFooter = rIdx === footerRowIdx;
+                                    const isMeta = rIdx < headerRowIdx;
+                                    const trCls = isHeader
+                                        ? 'bg-[#d1fae5] text-[#065f46] font-extrabold'
+                                        : (isFooter ? 'bg-[#ecfdf5] text-[#065f46] font-black' : (isMeta ? 'bg-slate-50 font-bold text-slate-700' : 'hover:bg-emerald-50/60'));
+                                    return `
+                                    <tr class="${trCls}">
+                                        <td class="border border-slate-300 bg-[#e5e7eb] text-slate-600 text-center font-bold py-1.5">${rIdx + 1}</td>
+                                        ${Array.from({ length: colCount }).map((_, cIdx) => `<td class="border border-slate-300 px-3 py-1.5 whitespace-nowrap">${esc(r[cIdx] !== undefined ? r[cIdx] : '')}</td>`).join('')}
+                                    </tr>`;
+                                }).join('')}
                             </tbody>
                         </table>
                     </div>
@@ -2850,6 +2940,16 @@
             m.classList.remove('flex');
         }
 
+        function buildExcelSheetFromData(metaRows, headers, rows, footerRow, colWidths, sheetName, fileName) {
+            const aoa = [...(metaRows || []), headers, ...rows, ...(footerRow ? [footerRow] : [])];
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = colWidths.map(w => ({ wch: w }));
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, sheetName);
+            const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+            downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fileName);
+        }
+
         function exportKasaRangeExcel() {
             const s = document.getElementById('rep-start').value;
             const e = document.getElementById('rep-end').value;
@@ -2861,17 +2961,25 @@
             days.forEach(d => (acc.days[d] || []).forEach(p => (p.transactions || []).forEach(tx => {
                 const tot = tx.total !== undefined ? Number(tx.total) : calcSaleLineTotal(tx.price, tx.qty, tx.shipping, tx.taxRate);
                 gTot += tot;
-                rows.push([fmtDate(d), p.name || '-', tx.customer || '-', plainTL(tx.price), `${tx.qty} ${tx.unit}`, tx.taxRate ? `%${tx.taxRate}` : '-', tx.pay.toUpperCase(), plainTL(tot)]);
+                rows.push([
+                    fmtDate(d),
+                    p.name || '-',
+                    tx.customer || 'Peşin Satış',
+                    getCustomerPhoneForTx(acc, tx),
+                    plainTL(tx.price),
+                    `${tx.qty} ${tx.unit}`,
+                    tx.shipping ? plainTL(tx.shipping) : '-',
+                    tx.taxRate ? `%${tx.taxRate}` : '-',
+                    tx.pay.toUpperCase(),
+                    plainTL(tot)
+                ]);
             })));
             if (rows.length === 0) return showToast('Aktarılacak kayıt bulunamadı!', 'warn');
-            const headers = ['Tarih', 'Ürün', 'Müşteri', 'Birim Fiyat', 'Miktar', 'Vergi', 'Ödeme', 'Toplam'];
-            openExcelPreviewModal(`${acc.name} - Satış Raporu`, 'Satis_Raporu', headers, rows, `Genel Toplam: ${plainTL(gTot)}`, () => {
-                const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
-                ws['!cols'] = [{ wch: 14 }, { wch: 24 }, { wch: 22 }, { wch: 15 }, { wch: 12 }, { wch: 10 }, { wch: 12 }, { wch: 16 }];
-                const wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, 'Satis_Raporu');
-                const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-                downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'KasaDefter_Satis_Raporu.xlsx');
+            const headers = ['Tarih', 'Ürün', 'Müşteri Adı', 'Müşteri Tel', 'Birim Fiyat', 'Miktar', 'Nakliye', 'Vergi', 'Ödeme', 'Toplam'];
+            const metaRows = [[`${acc.name} - Detaylı Satış Raporu`, s && e ? `${fmtDate(s)} - ${fmtDate(e)}` : 'Tüm Tarihler']];
+            const footerRow = ['', '', '', '', '', '', '', '', 'GENEL TOPLAM:', plainTL(gTot)];
+            openExcelPreviewModal(`${acc.name} - Detaylı Satış Raporu`, 'Satis_Raporu', metaRows, headers, rows, footerRow, () => {
+                buildExcelSheetFromData(metaRows, headers, rows, footerRow, [13, 22, 22, 16, 14, 12, 12, 9, 12, 16], 'Satis_Raporu', 'KasaDefter_Satis_Raporu.xlsx');
                 showToast('Excel raporu indirildi!');
             });
         }
@@ -2887,27 +2995,48 @@
         function exportKasaPDFInternal(days) {
             const acc = getAcc();
             const rows = [];
-            let gTot = 0;
+            let gTot = 0, nakitTot = 0, kartTot = 0, verTot = 0;
             days.forEach(d => (acc.days[d] || []).forEach(p => (p.transactions || []).forEach(tx => {
                 const tot = tx.total !== undefined ? Number(tx.total) : calcSaleLineTotal(tx.price, tx.qty, tx.shipping, tx.taxRate);
                 gTot += tot;
-                rows.push([fmtDate(d), p.name || '-', tx.customer || '-', `${tx.qty} ${tx.unit}`, tx.taxRate ? `%${tx.taxRate}` : '-', tx.pay.toUpperCase(), plainTL(tot)]);
+                if (tx.pay === 'kart') kartTot += tot;
+                else if (tx.pay === 'veresiye') verTot += tot;
+                else nakitTot += tot;
+                rows.push([
+                    fmtDate(d),
+                    p.name || '-',
+                    tx.customer || 'Peşin Satış',
+                    getCustomerPhoneForTx(acc, tx),
+                    plainTL(tx.price),
+                    `${tx.qty} ${tx.unit}`,
+                    tx.taxRate ? `%${tx.taxRate}` : '-',
+                    tx.pay.toUpperCase(),
+                    plainTL(tot)
+                ]);
             })));
             if (rows.length === 0) return showToast('Aktarılacak satış kaydı yok!', 'warn');
-            const headers = ['Tarih', 'Ürün', 'Müşteri', 'Miktar', 'Vergi', 'Ödeme', 'Toplam'];
-            openPdfPreviewModal(`${acc.name} - Satış Raporu`, 'A4 Tam Sayfa PDF Çıktısı', headers, rows, `Genel Toplam: ${plainTL(gTot)}`, () => {
+            const headers = ['Tarih', 'Ürün', 'Müşteri', 'Telefon', 'Birim Fiyat', 'Miktar', 'Vergi', 'Ödeme', 'Toplam'];
+            const infoLines = [
+                { label: 'İşletme', value: acc.name },
+                { label: 'İşlem Sayısı', value: `${rows.length} Satış` },
+                { label: 'Nakit / Kart', value: `${plainTL(nakitTot)} / ${plainTL(kartTot)}` },
+                { label: 'Veresiye', value: plainTL(verTot) }
+            ];
+            openPdfPreviewModal(`${acc.name} - Detaylı Satış Raporu`, 'A4 Yatay PDF Çıktısı', infoLines, headers, rows, `Genel Toplam: ${plainTL(gTot)}`, () => {
                 const { jsPDF } = window.jspdf;
-                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                doc.setFontSize(16);
-                doc.text(trClean(`${acc.name} - KasaDefter Satis Raporu`), 10, 16);
+                const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                doc.setFontSize(15);
+                doc.text(trClean(`${acc.name} - Detayli Satis Raporu`), 10, 14);
+                doc.setFontSize(9);
+                doc.text(trClean(`Islem: ${rows.length} | Nakit: ${plainTL(nakitTot)} | Kart: ${plainTL(kartTot)} | Veresiye: ${plainTL(verTot)}`), 10, 20);
                 doc.autoTable({
-                    startY: 24,
+                    startY: 25,
                     margin: { left: 10, right: 10 },
                     tableWidth: 'auto',
-                    styles: { fontSize: 10, cellPadding: 3 },
-                    head: [['Tarih', 'Urun', 'Musteri', 'Miktar', 'Vergi', 'Odeme', 'Toplam']],
+                    styles: { fontSize: 8.5, cellPadding: 2.5 },
+                    head: [headers.map(h => trClean(h))],
                     body: rows.map(r => r.map(c => trClean(c))),
-                    foot: [['', '', '', '', '', 'GENEL TOPLAM:', plainTL(gTot)]],
+                    foot: [['', '', '', '', '', '', '', 'GENEL TOPLAM:', plainTL(gTot)]],
                     headStyles: { fillColor: [13, 148, 136] }
                 });
                 downloadBlob(doc.output('blob'), 'KasaDefter_Satis_Raporu.pdf');
@@ -2919,15 +3048,17 @@
             const acc = getAcc();
             const list = Object.values(acc.customers || {}).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
             if (list.length === 0) return showToast('Kayıtlı müşteri yok!', 'warn');
-            const rows = list.map((c, i) => [i + 1, c.name, c.phone || '-', plainTL(getCustomerBalance(c.id))]);
-            const headers = ['No', 'Müşteri', 'Telefon', 'Bakiye'];
-            openExcelPreviewModal(`${acc.name} - Tüm Cari Listesi`, 'Cari_Liste', headers, rows, `Toplam Alacak: ${plainTL(getTotalCariReceivable())}`, () => {
-                const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
-                ws['!cols'] = [{ wch: 8 }, { wch: 30 }, { wch: 20 }, { wch: 18 }];
-                const wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, 'Cari_Liste');
-                const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-                downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'KasaDefter_Cari_Listesi.xlsx');
+            const rows = list.map((c, i) => {
+                const txs = Object.values(acc.cariTxs || {}).filter(t => t.customerId === c.id);
+                const borc = txs.filter(t => t.type === 'sale').reduce((s, t) => s + Number(t.amount), 0);
+                const odeme = txs.filter(t => t.type === 'payment').reduce((s, t) => s + Number(t.amount), 0);
+                return [i + 1, c.name, c.phone || '-', txs.length, plainTL(borc), plainTL(odeme), plainTL(borc - odeme)];
+            });
+            const headers = ['No', 'Müşteri Adı', 'Telefon', 'İşlem', 'Toplam Borç', 'Toplam Ödeme', 'Güncel Bakiye'];
+            const metaRows = [[`${acc.name} - Detaylı Cari Müşteri Listesi`, `Müşteri Sayısı: ${list.length}`]];
+            const footerRow = ['', '', '', '', '', 'TOPLAM ALACAK:', plainTL(getTotalCariReceivable())];
+            openExcelPreviewModal(`${acc.name} - Tüm Cari Listesi`, 'Cari_Liste', metaRows, headers, rows, footerRow, () => {
+                buildExcelSheetFromData(metaRows, headers, rows, footerRow, [6, 26, 18, 10, 16, 16, 18], 'Cari_Liste', 'KasaDefter_Cari_Listesi.xlsx');
                 showToast('Cari listesi Excel indirildi!');
             });
         }
@@ -2935,21 +3066,30 @@
             const acc = getAcc();
             const list = Object.values(acc.customers || {}).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
             if (list.length === 0) return showToast('Kayıtlı müşteri yok!', 'warn');
-            const rows = list.map((c, i) => [i + 1, c.name, c.phone || '-', plainTL(getCustomerBalance(c.id))]);
-            const headers = ['No', 'Müşteri', 'Telefon', 'Bakiye'];
-            openPdfPreviewModal(`${acc.name} - Tüm Cari Listesi`, `${list.length} Müşteri`, headers, rows, `Toplam Alacak: ${plainTL(getTotalCariReceivable())}`, () => {
+            const rows = list.map((c, i) => {
+                const txs = Object.values(acc.cariTxs || {}).filter(t => t.customerId === c.id);
+                const borc = txs.filter(t => t.type === 'sale').reduce((s, t) => s + Number(t.amount), 0);
+                const odeme = txs.filter(t => t.type === 'payment').reduce((s, t) => s + Number(t.amount), 0);
+                return [i + 1, c.name, c.phone || '-', txs.length, plainTL(borc), plainTL(odeme), plainTL(borc - odeme)];
+            });
+            const headers = ['No', 'Müşteri Adı', 'Telefon', 'İşlem', 'Toplam Borç', 'Toplam Ödeme', 'Güncel Bakiye'];
+            const infoLines = [
+                { label: 'İşletme', value: acc.name },
+                { label: 'Kayıtlı Müşteri', value: `${list.length} Kişi` }
+            ];
+            openPdfPreviewModal(`${acc.name} - Tüm Cari Listesi`, `${list.length} Müşteri Detaylı Dökümü`, infoLines, headers, rows, `Toplam Alacak: ${plainTL(getTotalCariReceivable())}`, () => {
                 const { jsPDF } = window.jspdf;
-                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                doc.setFontSize(16);
-                doc.text(trClean(`${acc.name} - Tum Cari Musteri Listesi`), 10, 16);
+                const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                doc.setFontSize(15);
+                doc.text(trClean(`${acc.name} - Detayli Cari Musteri Listesi`), 10, 14);
                 doc.autoTable({
-                    startY: 24,
+                    startY: 22,
                     margin: { left: 10, right: 10 },
                     tableWidth: 'auto',
-                    styles: { fontSize: 10, cellPadding: 3.5 },
-                    head: [['No', 'Musteri', 'Telefon', 'Bakiye']],
+                    styles: { fontSize: 9, cellPadding: 3 },
+                    head: [headers.map(h => trClean(h))],
                     body: rows.map(r => r.map(c => trClean(c))),
-                    foot: [['', '', 'TOPLAM ALACAK:', plainTL(getTotalCariReceivable())]],
+                    foot: [['', '', '', '', '', 'TOPLAM ALACAK:', plainTL(getTotalCariReceivable())]],
                     headStyles: { fillColor: [13, 148, 136] }
                 });
                 downloadBlob(doc.output('blob'), 'KasaDefter_Cari_Listesi.pdf');
@@ -2961,15 +3101,25 @@
             const cust = acc.customers[selectedCariCustomerId];
             if (!cust) return;
             const txs = Object.values(acc.cariTxs || {}).filter(t => t.customerId === cust.id).sort((a, b) => new Date(b.date) - new Date(a.date));
-            const rows = txs.map(t => [fmtDate(t.date), t.type === 'sale' ? 'Satış' : 'Ödeme', t.type === 'sale' ? t.item : (t.paymentType || 'Nakit'), (t.type === 'sale' ? '+' : '-') + plainTL(t.amount)]);
-            const headers = ['Tarih', 'Tür', 'Detay', 'Tutar'];
-            openExcelPreviewModal(`${cust.name} - Hesap Ekstresi`, 'Ekstre', headers, rows, `Güncel Bakiye: ${plainTL(getCustomerBalance(cust.id))}`, () => {
-                const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
-                ws['!cols'] = [{ wch: 14 }, { wch: 14 }, { wch: 32 }, { wch: 18 }];
-                const wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, 'Ekstre');
-                const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-                downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `${trClean(cust.name)}_Ekstre.xlsx`);
+            const borc = txs.filter(t => t.type === 'sale').reduce((s, t) => s + Number(t.amount), 0);
+            const odeme = txs.filter(t => t.type === 'payment').reduce((s, t) => s + Number(t.amount), 0);
+            const rows = txs.map(t => [
+                fmtDate(t.date),
+                t.type === 'sale' ? 'Satış (Borç)' : 'Ödeme (Tahsilat)',
+                t.type === 'sale' ? (t.item || '-') : (t.paymentType || 'Nakit'),
+                t.type === 'sale' ? (t.qty || '-') : '-',
+                t.type === 'sale' ? plainTL(t.price) : '-',
+                t.type === 'sale' && t.taxRate ? `%${t.taxRate}` : '-',
+                t.location || '-',
+                (t.type === 'sale' ? '+' : '-') + plainTL(t.amount)
+            ]);
+            const headers = ['Tarih', 'İşlem Türü', 'Ürün / Detay', 'Miktar', 'Birim Fiyat', 'Vergi', 'Not / Yer', 'Tutar'];
+            const metaRows = [
+                [`Müşteri: ${cust.name}`, `Telefon: ${cust.phone || '-'}`, `Toplam Borç: ${plainTL(borc)}`, `Toplam Ödeme: ${plainTL(odeme)}`]
+            ];
+            const footerRow = ['', '', '', '', '', '', 'GÜNCEL BAKİYE:', plainTL(borc - odeme)];
+            openExcelPreviewModal(`${cust.name} - Hesap Ekstresi`, 'Ekstre', metaRows, headers, rows, footerRow, () => {
+                buildExcelSheetFromData(metaRows, headers, rows, footerRow, [13, 18, 24, 10, 14, 9, 22, 16], 'Ekstre', `${trClean(cust.name)}_Ekstre.xlsx`);
                 showToast('Müşteri ekstresi Excel indirildi!');
             });
         }
@@ -2978,21 +3128,40 @@
             const cust = acc.customers[selectedCariCustomerId];
             if (!cust) return;
             const txs = Object.values(acc.cariTxs || {}).filter(t => t.customerId === cust.id).sort((a, b) => new Date(b.date) - new Date(a.date));
-            const rows = txs.map(t => [fmtDate(t.date), t.type === 'sale' ? 'Satış' : 'Ödeme', t.type === 'sale' ? t.item : (t.paymentType || 'Nakit'), (t.type === 'sale' ? '+' : '-') + plainTL(t.amount)]);
-            const headers = ['Tarih', 'Tür', 'Detay', 'Tutar'];
-            openPdfPreviewModal(`${cust.name} - Hesap Ekstresi`, `Güncel Bakiye: ${plainTL(getCustomerBalance(cust.id))}`, headers, rows, `Güncel Bakiye: ${plainTL(getCustomerBalance(cust.id))}`, () => {
+            const borc = txs.filter(t => t.type === 'sale').reduce((s, t) => s + Number(t.amount), 0);
+            const odeme = txs.filter(t => t.type === 'payment').reduce((s, t) => s + Number(t.amount), 0);
+            const rows = txs.map(t => [
+                fmtDate(t.date),
+                t.type === 'sale' ? 'Satış' : 'Ödeme',
+                t.type === 'sale' ? (t.item || '-') : (t.paymentType || 'Nakit'),
+                t.type === 'sale' ? (t.qty || '-') : '-',
+                t.type === 'sale' ? plainTL(t.price) : '-',
+                t.type === 'sale' && t.taxRate ? `%${t.taxRate}` : '-',
+                t.location || '-',
+                (t.type === 'sale' ? '+' : '-') + plainTL(t.amount)
+            ]);
+            const headers = ['Tarih', 'Tür', 'Ürün / Detay', 'Miktar', 'Birim Fiyat', 'Vergi', 'Not / Yer', 'Tutar'];
+            const infoLines = [
+                { label: 'Müşteri Adı', value: cust.name },
+                { label: 'Telefon', value: cust.phone || 'Belirtilmemiş' },
+                { label: 'Toplam Borç', value: plainTL(borc) },
+                { label: 'Toplam Ödeme', value: plainTL(odeme) }
+            ];
+            openPdfPreviewModal(`${cust.name} - Hesap Ekstresi`, `${acc.name} • Müşteri Hesap Dökümü`, infoLines, headers, rows, `Güncel Bakiye: ${plainTL(borc - odeme)}`, () => {
                 const { jsPDF } = window.jspdf;
-                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-                doc.setFontSize(16);
-                doc.text(trClean(`${cust.name} - Hesap Ekstresi`), 10, 16);
+                const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                doc.setFontSize(15);
+                doc.text(trClean(`${cust.name} - Hesap Ekstresi`), 10, 14);
+                doc.setFontSize(9.5);
+                doc.text(trClean(`Telefon: ${cust.phone || '-'} | Toplam Borc: ${plainTL(borc)} | Toplam Odeme: ${plainTL(odeme)}`), 10, 20);
                 doc.autoTable({
-                    startY: 24,
+                    startY: 25,
                     margin: { left: 10, right: 10 },
                     tableWidth: 'auto',
-                    styles: { fontSize: 10, cellPadding: 3.5 },
-                    head: [['Tarih', 'Tur', 'Detay', 'Tutar']],
+                    styles: { fontSize: 8.5, cellPadding: 2.5 },
+                    head: [headers.map(h => trClean(h))],
                     body: rows.map(r => r.map(c => trClean(c))),
-                    foot: [['', '', 'GUNCEL BAKIYE:', plainTL(getCustomerBalance(cust.id))]],
+                    foot: [['', '', '', '', '', '', 'GUNCEL BAKIYE:', plainTL(borc - odeme)]],
                     headStyles: { fillColor: [13, 148, 136] }
                 });
                 downloadBlob(doc.output('blob'), `${trClean(cust.name)}_Ekstre.pdf`);
@@ -3080,7 +3249,7 @@
                 document.getElementById('auth-screen').classList.remove('hidden');
                 document.getElementById('login-company-name').value = getLastCompanyName();
                 document.getElementById('login-pin').value = '';
-                showAuthPanel('login');
+                showAuthPanel('menu');
                 showToast('İşletme silindi.');
             }, acc.pin);
         }
@@ -3094,11 +3263,12 @@
             let savedTheme = 'light';
             try { savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light'; } catch (e) {}
             applyTheme(savedTheme);
+            try { maskBalances = localStorage.getItem(STORAGE_MASK_KEY) === '1'; } catch (e) { maskBalances = false; }
             initFirebase(FIREBASE_CONFIG);
             const lastComp = getLastCompanyName();
             const loginCompEl = document.getElementById('login-company-name');
             if (loginCompEl && lastComp) loginCompEl.value = lastComp;
-            showAuthPanel('login');
+            showAuthPanel('menu');
         };
     </script>
 </body>
