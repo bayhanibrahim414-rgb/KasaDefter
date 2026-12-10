@@ -686,6 +686,10 @@
                                     <p class="text-xs text-slate-500 dark:text-slate-400">Satışlar yalnızca şablon ürünlerinden yapılır; müşteri alanı sadece Veresiye seçilince açılır.</p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                    <button type="button" onclick="openKasaSheetModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                                        <span>Sayfa Aç</span>
+                                    </button>
                                     <button type="button" onclick="openKasaTemplatesModal()" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition inline-flex items-center gap-1.5">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                                         <span>Hazır Şablonlar</span>
@@ -978,9 +982,10 @@
                         <option value="">-- Şablondan Ürün Seç (Opsiyonel) --</option>
                     </select>
                     <input id="cari-tx-item" type="text" placeholder="Ürün / Malın Cinsi" class="field-input w-full px-4 py-2.5 rounded-xl text-sm">
-                    <div class="grid grid-cols-3 gap-2">
+                    <div class="grid grid-cols-2 gap-2">
                         <input id="cari-tx-qty" type="number" step="0.01" min="0" oninput="calcCariTotal()" placeholder="Miktar" class="field-input w-full px-3 py-2.5 rounded-xl text-sm">
-                        <input id="cari-tx-price" type="number" step="0.01" min="0.01" oninput="calcCariTotal()" placeholder="Fiyat ₺" class="field-input w-full px-3 py-2.5 rounded-xl text-sm">
+                        <input id="cari-tx-price" type="number" step="0.01" min="0.01" oninput="calcCariTotal()" placeholder="Birim Fiyat ₺" class="field-input w-full px-3 py-2.5 rounded-xl text-sm">
+                        <input id="cari-tx-shipping" type="number" step="0.01" min="0" oninput="calcCariTotal()" placeholder="Nakliye ₺" class="field-input w-full px-3 py-2.5 rounded-xl text-sm">
                         <input id="cari-tx-tax" type="number" step="0.1" min="0" max="100" oninput="calcCariTotal()" placeholder="Vergi %" class="field-input w-full px-3 py-2.5 rounded-xl text-sm">
                     </div>
                     <input id="cari-tx-location" type="text" placeholder="Gittiği Yer / Not (Opsiyonel)" class="field-input w-full px-4 py-2.5 rounded-xl text-sm">
@@ -1126,6 +1131,76 @@
                     <span>Tümünü Kasaya Ekle</span>
                 </button>
                 <button type="button" onclick="closeKasaTemplatesModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-xs sm:text-sm">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÇOK SATIRLI SATIŞ SAYFASI MODALI (GERİYE DÖNÜK DÜZENLENEBİLİR) -->
+    <div id="kasa-sheet-modal" class="fixed inset-0 z-[118] hidden items-center justify-center p-2 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="surface-card rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <h3 id="sheet-modal-title" class="text-base sm:text-lg font-extrabold text-indigo-700 dark:text-indigo-300">Yeni Satış Sayfası</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Satırda Tamam işaretleyince alt satırdan yeni ürün ekleyebilirsiniz; geriye dönük düzenlenebilir.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="toggleSavedSheetsDrawer()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-extrabold inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+                        <span>Kayıtlı Sayfalar</span>
+                    </button>
+                    <button type="button" onclick="closeKasaSheetModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600" aria-label="Kapat">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kayıtlı Satış Sayfaları Listesi (Geriye Dönük Düzenleme) -->
+            <div id="sheet-saved-drawer" class="hidden px-4 sm:px-6 py-3 bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 max-h-56 overflow-y-auto space-y-2 shrink-0"></div>
+
+            <!-- Üst Bilgiler: Tarih, Müşteri, Varsayılan Ödeme -->
+            <div class="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-2.5 shrink-0 bg-slate-50/50 dark:bg-slate-900/30">
+                <div class="sm:col-span-3">
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Satış Tarihi</label>
+                    <input id="sheet-date" type="date" class="field-input w-full px-3 py-2 rounded-xl text-xs font-bold">
+                </div>
+                <div class="sm:col-span-6 relative">
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Müşteri / Alıcı (Veresiye için zorunlu)</label>
+                    <input id="sheet-customer-query" type="text" oninput="filterSheetCustomers(this.value)" onfocus="filterSheetCustomers(this.value)" placeholder="Müşteri adı ara veya yaz..." class="field-input w-full px-3 py-2 rounded-xl text-xs font-semibold">
+                    <input id="sheet-customer-id" type="hidden">
+                    <div id="sheet-customer-results" class="hidden absolute left-0 right-0 top-full mt-1 z-30 surface-card rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 max-h-44 overflow-y-auto"></div>
+                </div>
+                <div class="sm:col-span-3">
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Varsayılan Ödeme</label>
+                    <select id="sheet-default-pay" onchange="onSheetDefaultPayChange(this.value)" class="field-input w-full px-3 py-2 rounded-xl text-xs font-bold">
+                        <option value="nakit">Nakit</option>
+                        <option value="kart">Kart</option>
+                        <option value="veresiye">Veresiye</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Satış Satırları -->
+            <div id="sheet-rows-container" class="flex-1 overflow-y-auto px-4 sm:px-6 py-3 space-y-2.5"></div>
+
+            <!-- Alt Toplam & Kaydet -->
+            <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0 bg-slate-50/70 dark:bg-slate-900/50">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="addSheetEmptyRow()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-extrabold inline-flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                        <span>Satır Ekle</span>
+                    </button>
+                    <div class="text-xs sm:text-sm">
+                        <span class="text-slate-500 font-semibold">Genel Toplam:</span>
+                        <span id="sheet-grand-total" class="font-black text-teal-600 dark:text-teal-400 text-base ml-1">0,00 ₺</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeKasaSheetModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-xs sm:text-sm">Vazgeç</button>
+                    <button type="button" onclick="saveKasaSheet()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-md inline-flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                        <span>Kaydet ve Kapat</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1695,6 +1770,502 @@
             }).join('');
         }
 
+
+        /* ÇOK SATIRLI SATIŞ SAYFASI ("SAYFA AÇ") MOTORU */
+        let activeSaleSheet = null;
+
+        function createBlankSheetRow(defaultPay = 'nakit') {
+            return {
+                rowId: 'srow_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+                tplId: '',
+                name: '',
+                unit: 'adet',
+                price: '',
+                qty: '',
+                shipping: '',
+                taxRate: '',
+                pay: defaultPay,
+                done: false
+            };
+        }
+
+        function openKasaSheetModal(editSheetId = '') {
+            const acc = getAcc();
+            const drawer = document.getElementById('sheet-saved-drawer');
+            if (drawer) drawer.classList.add('hidden');
+            const resBox = document.getElementById('sheet-customer-results');
+            if (resBox) resBox.classList.add('hidden');
+
+            if (editSheetId && acc.saleSheets && acc.saleSheets[editSheetId]) {
+                const saved = acc.saleSheets[editSheetId];
+                activeSaleSheet = {
+                    id: saved.id,
+                    isEdit: true,
+                    oldDate: saved.date,
+                    date: saved.date || todayKey(),
+                    customerId: saved.customerId || '',
+                    customerName: saved.customerName || '',
+                    defaultPay: saved.defaultPay || 'nakit',
+                    rows: (saved.rows || []).map(r => ({ ...r, done: true }))
+                };
+                if (activeSaleSheet.rows.length === 0) activeSaleSheet.rows.push(createBlankSheetRow(activeSaleSheet.defaultPay));
+                document.getElementById('sheet-modal-title').textContent = 'Satış Sayfasını Düzenle';
+            } else {
+                activeSaleSheet = {
+                    id: 'sheet_' + Date.now(),
+                    isEdit: false,
+                    oldDate: null,
+                    date: todayKey(),
+                    customerId: '',
+                    customerName: '',
+                    defaultPay: 'nakit',
+                    rows: [createBlankSheetRow('nakit')]
+                };
+                document.getElementById('sheet-modal-title').textContent = 'Yeni Satış Sayfası';
+            }
+
+            document.getElementById('sheet-date').value = activeSaleSheet.date;
+            document.getElementById('sheet-customer-query').value = activeSaleSheet.customerName || '';
+            document.getElementById('sheet-customer-id').value = activeSaleSheet.customerId || '';
+            document.getElementById('sheet-default-pay').value = activeSaleSheet.defaultPay;
+
+            renderKasaSheetRows();
+            const m = document.getElementById('kasa-sheet-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+
+        function closeKasaSheetModal() {
+            const m = document.getElementById('kasa-sheet-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            activeSaleSheet = null;
+        }
+
+        function filterSheetCustomers(q) {
+            if (!activeSaleSheet) return;
+            const acc = getAcc();
+            const res = document.getElementById('sheet-customer-results');
+            const list = Object.values(acc.customers || {}).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+            const ql = (q || '').trim().toLowerCase();
+            activeSaleSheet.customerName = q.trim();
+            if (!ql) {
+                activeSaleSheet.customerId = '';
+                document.getElementById('sheet-customer-id').value = '';
+            }
+            const matches = ql ? list.filter(c => c.name.toLowerCase().includes(ql) || (c.phone || '').includes(ql)) : list;
+            if (matches.length === 0) {
+                res.innerHTML = `<div class="p-2.5 text-xs text-slate-500">Kayıtlı müşteri bulunamadı (serbest isim olarak kaydedilebilir).</div>`;
+            } else {
+                res.innerHTML = matches.map(c => `
+                    <button type="button" onclick="selectSheetCustomer('${c.id}')" class="w-full text-left px-3 py-2 text-xs hover:bg-teal-500/10 flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                        <span class="font-bold truncate">${esc(c.name)}</span>
+                        <span class="text-slate-400 shrink-0">${esc(c.phone || '')}</span>
+                    </button>
+                `).join('');
+            }
+            res.classList.remove('hidden');
+        }
+
+        function selectSheetCustomer(custId) {
+            const c = (getAcc().customers || {})[custId];
+            if (!c || !activeSaleSheet) return;
+            activeSaleSheet.customerId = c.id;
+            activeSaleSheet.customerName = c.name;
+            document.getElementById('sheet-customer-query').value = c.name;
+            document.getElementById('sheet-customer-id').value = c.id;
+            document.getElementById('sheet-customer-results').classList.add('hidden');
+        }
+
+        function onSheetDefaultPayChange(val) {
+            if (!activeSaleSheet) return;
+            activeSaleSheet.defaultPay = val;
+            activeSaleSheet.rows.forEach(r => { if (!r.done) r.pay = val; });
+            renderKasaSheetRows();
+        }
+
+        function getSheetProductOptions() {
+            const acc = getAcc();
+            const map = new Map();
+            (acc.templates || []).forEach(t => {
+                map.set(t.name.trim().toLowerCase(), {
+                    tplId: t.id,
+                    name: t.name,
+                    price: t.price,
+                    unit: t.unit || 'adet',
+                    stock: t.stock
+                });
+            });
+            return Array.from(map.values());
+        }
+
+        function onSheetRowProductSelect(idx, val) {
+            if (!activeSaleSheet || !activeSaleSheet.rows[idx]) return;
+            const row = activeSaleSheet.rows[idx];
+            const opts = getSheetProductOptions();
+            const found = opts.find(o => o.tplId === val || o.name === val);
+            if (found) {
+                row.tplId = found.tplId;
+                row.name = found.name;
+                row.price = found.price !== '' && found.price !== undefined ? Number(found.price) : '';
+                row.unit = found.unit || 'adet';
+            } else {
+                row.tplId = '';
+                row.name = val;
+            }
+            renderKasaSheetRows();
+        }
+
+        function updateSheetRowField(idx, field, val) {
+            if (!activeSaleSheet || !activeSaleSheet.rows[idx]) return;
+            activeSaleSheet.rows[idx][field] = val;
+            const row = activeSaleSheet.rows[idx];
+            const totEl = document.getElementById(`sheet-row-total-${idx}`);
+            if (totEl) {
+                totEl.textContent = money(calcSaleLineTotal(row.price, row.qty, row.shipping, row.taxRate));
+            }
+            updateSheetGrandTotal();
+        }
+
+        function completeSheetRow(idx) {
+            if (!activeSaleSheet || !activeSaleSheet.rows[idx]) return;
+            const r = activeSaleSheet.rows[idx];
+            if (!r.name || !r.name.trim()) return showToast('Lütfen ürün seçin!', 'warn');
+            const qty = parseFloat(r.qty) || 0;
+            if (qty <= 0) return showToast("Miktar 0'dan büyük olmalı!", 'warn');
+            const price = parseFloat(r.price);
+            if (isNaN(price) || price < 0) return showToast('Geçerli bir birim fiyat girin!', 'warn');
+
+            r.done = true;
+            const hasActiveBelow = activeSaleSheet.rows.some((x, i) => i > idx && !x.done);
+            if (!hasActiveBelow) {
+                activeSaleSheet.rows.push(createBlankSheetRow(activeSaleSheet.defaultPay));
+            }
+            renderKasaSheetRows();
+        }
+
+        function editSheetRow(idx) {
+            if (!activeSaleSheet || !activeSaleSheet.rows[idx]) return;
+            activeSaleSheet.rows[idx].done = false;
+            renderKasaSheetRows();
+        }
+
+        function removeSheetRow(idx) {
+            if (!activeSaleSheet) return;
+            activeSaleSheet.rows.splice(idx, 1);
+            if (activeSaleSheet.rows.length === 0) {
+                activeSaleSheet.rows.push(createBlankSheetRow(activeSaleSheet.defaultPay));
+            }
+            renderKasaSheetRows();
+        }
+
+        function addSheetEmptyRow() {
+            if (!activeSaleSheet) return;
+            activeSaleSheet.rows.push(createBlankSheetRow(activeSaleSheet.defaultPay));
+            renderKasaSheetRows();
+        }
+
+        function updateSheetGrandTotal() {
+            if (!activeSaleSheet) return;
+            let sum = 0;
+            activeSaleSheet.rows.forEach(r => {
+                if ((r.done || (r.name && parseFloat(r.qty) > 0))) {
+                    sum += calcSaleLineTotal(r.price, r.qty, r.shipping, r.taxRate);
+                }
+            });
+            const el = document.getElementById('sheet-grand-total');
+            if (el) el.textContent = money(sum);
+        }
+
+        function renderKasaSheetRows() {
+            if (!activeSaleSheet) return;
+            const opts = getSheetProductOptions();
+            const container = document.getElementById('sheet-rows-container');
+            container.innerHTML = activeSaleSheet.rows.map((r, idx) => {
+                const lineTot = calcSaleLineTotal(r.price, r.qty, r.shipping, r.taxRate);
+                if (r.done) {
+                    const payBadge = r.pay === 'veresiye'
+                        ? '<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 text-[10px] font-bold">VERESİYE</span>'
+                        : (r.pay === 'kart'
+                            ? '<span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 text-[10px] font-bold">KART</span>'
+                            : '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 text-[10px] font-bold">NAKİT</span>');
+                    return `
+                    <div class="p-3 rounded-2xl border border-emerald-500/35 bg-emerald-500/5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">${idx + 1}</span>
+                                <span class="font-extrabold text-sm break-words">${esc(r.name)}</span>
+                                ${payBadge}
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5 break-words">
+                                ${r.qty} ${esc(r.unit || 'adet')} × ${money(r.price)}${Number(r.shipping) > 0 ? ` • Nakliye: ${money(r.shipping)}` : ''}${Number(r.taxRate) > 0 ? ` • %${r.taxRate} Vergi` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-black text-sm text-teal-700 dark:text-teal-300">${money(lineTot)}</span>
+                            <button type="button" onclick="editSheetRow(${idx})" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">Düzenle</button>
+                            <button type="button" onclick="removeSheetRow(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-600 text-xs font-bold">Sil</button>
+                        </div>
+                    </div>`;
+                }
+
+                const optHtml = '<option value="">-- Ürün Seçin --</option>' + opts.map(o => {
+                    const sel = (r.tplId && r.tplId === o.tplId) || (r.name && r.name.toLowerCase() === o.name.toLowerCase()) ? 'selected' : '';
+                    const stkInfo = (o.stock !== '' && o.stock !== undefined) ? ` [Stok: ${o.stock}]` : '';
+                    return `<option value="${esc(o.tplId || o.name)}" ${sel}>${esc(o.name)} (${money(o.price)})${stkInfo}</option>`;
+                }).join('');
+
+                return `
+                <div class="p-3.5 rounded-2xl border-2 border-indigo-500/40 bg-indigo-500/5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">Satır #${idx + 1}</span>
+                        ${activeSaleSheet.rows.length > 1 ? `<button type="button" onclick="removeSheetRow(${idx})" class="text-xs font-bold text-rose-500 hover:underline">Satırı Kaldır</button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Ürün</label>
+                            <select onchange="onSheetRowProductSelect(${idx}, this.value)" class="field-input w-full px-2.5 py-2 rounded-xl text-xs font-bold">${optHtml}</select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Fiyat (₺)</label>
+                            <input type="number" step="0.01" min="0" value="${esc(r.price)}" oninput="updateSheetRowField(${idx}, 'price', this.value)" placeholder="0" class="field-input w-full px-2.5 py-2 rounded-xl text-xs font-bold">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Miktar (${esc(r.unit || 'adet')})</label>
+                            <input type="number" step="0.01" min="0" value="${esc(r.qty)}" oninput="updateSheetRowField(${idx}, 'qty', this.value)" placeholder="0" class="field-input w-full px-2.5 py-2 rounded-xl text-xs font-bold">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Nakliye (₺)</label>
+                            <input type="number" step="0.01" min="0" value="${esc(r.shipping)}" oninput="updateSheetRowField(${idx}, 'shipping', this.value)" placeholder="0" class="field-input w-full px-2.5 py-2 rounded-xl text-xs">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Vergi (%)</label>
+                            <input type="number" step="0.1" min="0" max="100" value="${esc(r.taxRate)}" oninput="updateSheetRowField(${idx}, 'taxRate', this.value)" placeholder="0" class="field-input w-full px-2.5 py-2 rounded-xl text-xs">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div class="flex items-center gap-2">
+                            <select onchange="updateSheetRowField(${idx}, 'pay', this.value)" class="field-input px-2.5 py-1.5 rounded-xl text-xs font-bold">
+                                <option value="nakit" ${r.pay === 'nakit' ? 'selected' : ''}>Nakit</option>
+                                <option value="kart" ${r.pay === 'kart' ? 'selected' : ''}>Kart</option>
+                                <option value="veresiye" ${r.pay === 'veresiye' ? 'selected' : ''}>Veresiye</option>
+                            </select>
+                            <span class="text-xs text-slate-500">Satır Toplamı: <b id="sheet-row-total-${idx}" class="text-teal-600 dark:text-teal-400">${money(lineTot)}</b></span>
+                        </div>
+                        <button type="button" onclick="completeSheetRow(${idx})" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-sm">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                            <span>Tamam</span>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+            updateSheetGrandTotal();
+        }
+
+        function revertSheetTransactions(acc, sheetId) {
+            Object.keys(acc.days || {}).forEach(dKey => {
+                (acc.days[dKey] || []).forEach(prod => {
+                    if (!prod.transactions) return;
+                    for (let i = prod.transactions.length - 1; i >= 0; i--) {
+                        const tx = prod.transactions[i];
+                        if (tx.sheetId === sheetId) {
+                            if (prod.stock !== '' && !isNaN(Number(prod.stock))) {
+                                prod.stock = Number(prod.stock) + (Number(tx.qty) || 0);
+                                syncTemplateStock(prod, prod.stock);
+                            }
+                            if (tx.cariTxId && acc.cariTxs && acc.cariTxs[tx.cariTxId]) delete acc.cariTxs[tx.cariTxId];
+                            if (tx.linkedCollectCariId && acc.cariTxs && acc.cariTxs[tx.linkedCollectCariId]) delete acc.cariTxs[tx.linkedCollectCariId];
+                            prod.transactions.splice(i, 1);
+                        }
+                    }
+                });
+            });
+        }
+
+        function saveKasaSheet() {
+            if (!activeSaleSheet) return;
+            const acc = getAcc();
+            const sheetDate = document.getElementById('sheet-date').value || todayKey();
+            const custId = document.getElementById('sheet-customer-id').value || '';
+            const custName = document.getElementById('sheet-customer-query').value.trim();
+
+            const validRows = activeSaleSheet.rows.filter(r => r.done || (r.name && parseFloat(r.qty) > 0));
+            if (validRows.length === 0) return showToast('En az 1 ürün satırı ekleyin!', 'warn');
+
+            for (const r of validRows) {
+                if (!r.name || !r.name.trim()) return showToast('Tüm satırlarda ürün seçili olmalı!', 'warn');
+                if (!(parseFloat(r.qty) > 0)) return showToast(`"${r.name}" için geçerli miktar girin!`, 'warn');
+                if (r.pay === 'veresiye' && !custId && !custName) {
+                    return showToast('Veresiye satışı için yukarıdan müşteri seçin veya adını yazın!', 'warn');
+                }
+            }
+
+            if (activeSaleSheet.isEdit) {
+                revertSheetTransactions(acc, activeSaleSheet.id);
+            }
+
+            let finalCustId = custId;
+            let finalCustName = custName;
+            if (!finalCustId && finalCustName && validRows.some(r => r.pay === 'veresiye')) {
+                const matched = Object.values(acc.customers || {}).find(c => c.name.toLowerCase() === finalCustName.toLowerCase());
+                if (matched) {
+                    finalCustId = matched.id;
+                    finalCustName = matched.name;
+                } else {
+                    if (!acc.customers) acc.customers = {};
+                    finalCustId = 'cust_' + Date.now();
+                    acc.customers[finalCustId] = { id: finalCustId, name: finalCustName, phone: '' };
+                }
+            }
+
+            const dayProds = getDayProds(sheetDate);
+            const savedRows = [];
+            validRows.forEach((r, idx) => {
+                const qty = parseFloat(r.qty) || 0;
+                const price = parseFloat(r.price) || 0;
+                const shipping = parseFloat(r.shipping) || 0;
+                const taxRate = parseFloat(r.taxRate) || 0;
+                const totalAmt = calcSaleLineTotal(price, qty, shipping, taxRate);
+
+                let prod = dayProds.find(p => (r.tplId && p.templateId === r.tplId) || (p.name || '').trim().toLowerCase() === r.name.trim().toLowerCase());
+                if (!prod) {
+                    const tpl = (acc.templates || []).find(t => t.id === r.tplId || t.name.toLowerCase() === r.name.trim().toLowerCase());
+                    prod = {
+                        id: 'prod_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 100),
+                        templateId: tpl ? tpl.id : (r.tplId || ''),
+                        name: r.name.trim(),
+                        stock: tpl && tpl.stock !== '' && tpl.stock !== undefined ? Number(tpl.stock) : '',
+                        expanded: false,
+                        draft: { customerId: '', customerName: '', customerQuery: '', price: price, qty: 0, unit: r.unit || 'adet', shipping: '', taxRate: '', pay: 'nakit' },
+                        transactions: []
+                    };
+                    dayProds.push(prod);
+                }
+
+                if (prod.stock !== '' && prod.stock !== undefined && !isNaN(Number(prod.stock))) {
+                    prod.stock = Math.max(0, Number(prod.stock) - qty);
+                    syncTemplateStock(prod, prod.stock);
+                }
+
+                const txId = 'tx_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 1000);
+                let linkedCariTxId = null;
+                if (r.pay === 'veresiye' && finalCustId) {
+                    if (!acc.cariTxs) acc.cariTxs = {};
+                    linkedCariTxId = 'ctx_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 1000);
+                    acc.cariTxs[linkedCariTxId] = {
+                        id: linkedCariTxId,
+                        customerId: finalCustId,
+                        type: 'sale',
+                        item: prod.name,
+                        qty,
+                        price,
+                        shipping,
+                        taxRate,
+                        amount: totalAmt,
+                        date: sheetDate,
+                        linkedKasa: { dayKey: sheetDate, prodId: prod.id, txId },
+                        location: `${taxRate > 0 ? '%' + taxRate + ' Vergi dahil • ' : ''}Satış Sayfası`
+                    };
+                }
+
+                if (!prod.transactions) prod.transactions = [];
+                prod.transactions.push({
+                    id: txId,
+                    sheetId: activeSaleSheet.id,
+                    customerId: finalCustId,
+                    customer: finalCustName || (r.pay === 'veresiye' ? finalCustName : ''),
+                    price,
+                    qty,
+                    unit: r.unit || 'adet',
+                    shipping,
+                    taxRate,
+                    total: totalAmt,
+                    pay: r.pay || 'nakit',
+                    wasVeresiye: false,
+                    cariTxId: linkedCariTxId
+                });
+
+                savedRows.push({
+                    rowId: r.rowId,
+                    tplId: prod.templateId || r.tplId || '',
+                    name: prod.name,
+                    unit: r.unit || 'adet',
+                    price,
+                    qty,
+                    shipping,
+                    taxRate,
+                    pay: r.pay || 'nakit',
+                    done: true
+                });
+            });
+
+            if (!acc.saleSheets) acc.saleSheets = {};
+            acc.saleSheets[activeSaleSheet.id] = {
+                id: activeSaleSheet.id,
+                date: sheetDate,
+                customerId: finalCustId,
+                customerName: finalCustName,
+                defaultPay: document.getElementById('sheet-default-pay').value || 'nakit',
+                rows: savedRows,
+                updatedAt: Date.now()
+            };
+
+            saveStore();
+            refreshAllKPIs();
+            renderKasa();
+            renderHistory();
+            closeKasaSheetModal();
+            showToast('Satış sayfası kaydedildi!');
+        }
+
+        function toggleSavedSheetsDrawer() {
+            const drawer = document.getElementById('sheet-saved-drawer');
+            if (!drawer) return;
+            const willOpen = drawer.classList.contains('hidden');
+            if (willOpen) {
+                renderSavedSheetsDrawer();
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function renderSavedSheetsDrawer() {
+            const drawer = document.getElementById('sheet-saved-drawer');
+            const sheets = Object.values(getAcc().saleSheets || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            if (sheets.length === 0) {
+                drawer.innerHTML = '<div class="text-xs text-slate-500 text-center py-2">Henüz kayıtlı satış sayfası yok.</div>';
+                return;
+            }
+            drawer.innerHTML = sheets.map(s => {
+                const tot = (s.rows || []).reduce((sum, r) => sum + calcSaleLineTotal(r.price, r.qty, r.shipping, r.taxRate), 0);
+                return `
+                <div class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <div class="font-extrabold truncate">${esc(s.customerName || 'Peşin Satış Sayfası')} • ${fmtDate(s.date)}</div>
+                        <div class="text-slate-500">${(s.rows || []).length} Kalem • <b class="text-teal-600">${money(tot)}</b></div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openKasaSheetModal('${s.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold">Düzenle</button>
+                        <button type="button" onclick="deleteSavedSheet('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 font-bold">Sil</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function deleteSavedSheet(sheetId) {
+            const acc = getAcc();
+            if (!acc.saleSheets || !acc.saleSheets[sheetId]) return;
+            openConfirmModal('Satış Sayfasını Sil', 'Bu satış sayfasını ve bağlı tüm satışları geri almak istiyor musunuz?', () => {
+                revertSheetTransactions(acc, sheetId);
+                delete acc.saleSheets[sheetId];
+                saveStore();
+                refreshAllKPIs();
+                renderKasa();
+                renderHistory();
+                renderSavedSheetsDrawer();
+                showToast('Satış sayfası silindi.');
+            });
+        }
+
         function openKasaTemplatesModal() {
             const inp = document.getElementById('kasa-tpl-modal-search');
             if (inp) inp.value = '';
@@ -1883,6 +2454,7 @@
                     item: p.name.trim(),
                     qty: qty,
                     price: Number(d.price),
+                    shipping: Number(d.shipping) || 0,
                     taxRate: taxRate,
                     amount: totalAmt,
                     date: todayKey(),
@@ -1953,6 +2525,19 @@
                 <div class="flex justify-between gap-2"><span>Ödeme:</span><b class="uppercase text-right">${esc(tx.pay)} ${tx.wasVeresiye ? '<span class="text-emerald-600">(Ödeme Alındı)</span>' : ''}</b></div>
                 <div class="flex justify-between text-base text-teal-600 font-black pt-2 border-t border-slate-200 dark:border-slate-800"><span>Toplam:</span><span>${money(total)}</span></div>
             `;
+
+            const existingSheetBtn = document.getElementById('kasa-tx-sheet-edit-btn');
+            if (existingSheetBtn) existingSheetBtn.remove();
+            if (tx.sheetId && acc.saleSheets && acc.saleSheets[tx.sheetId]) {
+                const delBtn = document.getElementById('kasa-tx-delete-btn');
+                const btn = document.createElement('button');
+                btn.id = 'kasa-tx-sheet-edit-btn';
+                btn.type = 'button';
+                btn.className = 'w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5';
+                btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Satış Sayfasını Düzenle</span>';
+                btn.onclick = () => { closeKasaTxModal(); openKasaSheetModal(tx.sheetId); };
+                delBtn.parentNode.insertBefore(btn, delBtn);
+            }
 
             const collectBox = document.getElementById('kasa-tx-collect-box');
             const revertBox = document.getElementById('kasa-tx-revert-box');
@@ -2355,7 +2940,7 @@
                                 <span class="font-bold text-sm break-words">${esc(isSale ? t.item : 'Tahsilat')}</span>
                             </div>
                             <div class="text-xs text-slate-500 break-words">
-                                ${isSale ? `${t.qty} × ${money(t.price)}${t.taxRate ? ` • %${t.taxRate} Vergi` : ''}${t.location ? ' • ' + esc(t.location) : ''}` : `Ödeme Şekli: ${esc(t.paymentType || 'Nakit')}`} • ${fmtDate(t.date)}
+                                ${isSale ? `${t.qty} × ${money(t.price)}${t.shipping ? ` • Nakliye: ${money(t.shipping)}` : ''}${t.taxRate ? ` • %${t.taxRate} Vergi` : ''}${t.location ? ' • ' + esc(t.location) : ''}` : `Ödeme Şekli: ${esc(t.paymentType || 'Nakit')}`} • ${fmtDate(t.date)}
                             </div>
                         </div>
                         <div class="font-black text-sm sm:text-base shrink-0 ${isSale ? 'text-rose-600' : 'text-emerald-600'}">${isSale ? '+' : '-'}${money(t.amount)}</div>
@@ -2456,6 +3041,7 @@
                     document.getElementById('cari-tx-item').value = tx.item || '';
                     document.getElementById('cari-tx-qty').value = tx.qty !== undefined ? tx.qty : '';
                     document.getElementById('cari-tx-price').value = tx.price || tx.amount;
+                    document.getElementById('cari-tx-shipping').value = tx.shipping || '';
                     document.getElementById('cari-tx-tax').value = tx.taxRate || '';
                     document.getElementById('cari-tx-location').value = tx.location || '';
                 } else {
@@ -2465,6 +3051,7 @@
                 document.getElementById('cari-tx-item').value = '';
                 document.getElementById('cari-tx-qty').value = '';
                 document.getElementById('cari-tx-price').value = '';
+                document.getElementById('cari-tx-shipping').value = '';
                 document.getElementById('cari-tx-tax').value = '';
                 document.getElementById('cari-tx-location').value = '';
                 document.getElementById('cari-tx-amount').value = '';
@@ -2487,8 +3074,9 @@
         function calcCariTotal() {
             const q = parseFloat(document.getElementById('cari-tx-qty').value) || 0;
             const p = parseFloat(document.getElementById('cari-tx-price').value) || 0;
+            const ship = parseFloat(document.getElementById('cari-tx-shipping').value) || 0;
             const tax = parseFloat(document.getElementById('cari-tx-tax').value) || 0;
-            if (q > 0 && p > 0) document.getElementById('cari-tx-amount').value = calcSaleLineTotal(p, q, 0, tax).toFixed(2);
+            if (q > 0 && p > 0) document.getElementById('cari-tx-amount').value = calcSaleLineTotal(p, q, ship, tax).toFixed(2);
             else document.getElementById('cari-tx-amount').value = '';
         }
 
@@ -2548,7 +3136,7 @@
                 price: priceVal,
                 qty: qtyVal,
                 unit: targetProd.draft ? targetProd.draft.unit : 'adet',
-                shipping: 0,
+                shipping: Number(tx.shipping) || 0,
                 taxRate: tx.taxRate || 0,
                 total: Number(tx.amount),
                 pay: 'veresiye',
@@ -2595,6 +3183,7 @@
                 tx.item = document.getElementById('cari-tx-item').value.trim();
                 tx.qty = parseFloat(document.getElementById('cari-tx-qty').value);
                 tx.price = parseFloat(document.getElementById('cari-tx-price').value) || amount;
+                tx.shipping = parseFloat(document.getElementById('cari-tx-shipping').value) || 0;
                 tx.taxRate = parseFloat(document.getElementById('cari-tx-tax').value) || 0;
                 tx.location = document.getElementById('cari-tx-location').value.trim();
                 syncCariToKasaDay(tx, cust.name);
@@ -2883,10 +3472,13 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="min-w-0 flex-1">
                             <div class="font-extrabold text-sm">${fmtDate(d)}</div>
-                            <div class="text-xs text-slate-500 mt-0.5 break-words">${cnt} İşlem • <span class="text-emerald-600 font-bold">Nakit: ${money(dNakit)}</span> • <span class="text-sky-600 font-bold">Kart: ${money(dKart)}</span> • <span class="text-rose-600 font-bold">Veresiye: ${money(dVer)}</span></div>
+                            <div class="text-xs text-slate-500 mt-0.5">${cnt} İşlem</div>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-black text-teal-600 text-base">${money(dTot)}</span>
+                            <button type="button" onclick="exportKasaDayExcel('${d}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                <span>Excel</span>
+                            </button>
                             <button type="button" onclick="exportKasaDayPDF('${d}')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold inline-flex items-center gap-1">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                                 <span>PDF</span>
@@ -2897,7 +3489,18 @@
                             </button>
                         </div>
                     </div>
-                    ${isOpen ? `<div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">${rowsHtml.join('') || '<div class="text-xs text-slate-400">İşlem yok.</div>'}</div>` : ''}
+                    ${isOpen ? `
+                        <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 text-xs">
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="text-emerald-600 font-bold">Nakit: ${money(dNakit)}</span>
+                                    <span class="text-sky-600 font-bold">Kart: ${money(dKart)}</span>
+                                    <span class="text-rose-600 font-bold">Veresiye: ${money(dVer)}</span>
+                                </div>
+                                <span class="font-black text-teal-600 text-sm">Toplam: ${money(dTot)}</span>
+                            </div>
+                            ${rowsHtml.join('') || '<div class="text-xs text-slate-400">İşlem yok.</div>'}
+                        </div>` : ''}
                 </div>`;
             }).join('');
         }
@@ -3124,10 +3727,23 @@
                     const fLen = String(footerRow[c] ?? '').length;
                     if (fLen > maxLen) maxLen = fLen;
                 }
+                if (mRows.length > 0 && mRows[0].length >= colCount - 2 && mRows[0][c] !== undefined) {
+                    const mLen = String(mRows[0][c] ?? '').length;
+                    if (mLen > maxLen) maxLen = mLen;
+                }
                 const minW = (minWidths && minWidths[c]) ? minWidths[c] : 10;
-                autoCols.push({ wch: Math.min(68, Math.max(minW, maxLen + 5)) });
+                autoCols.push({ wch: Math.min(100, Math.max(minW, Math.ceil(maxLen * 1.35) + 8)) });
             }
             ws['!cols'] = autoCols;
+            if (mRows.length > 0 && colCount >= 4) {
+                const merges = [];
+                mRows.forEach((mr, rIdx) => {
+                    if (mr.length === 1 || mr.length === 2) {
+                        merges.push({ s: { r: rIdx, c: 0 }, e: { r: rIdx, c: colCount - 1 } });
+                    }
+                });
+                if (merges.length) ws['!merges'] = merges;
+            }
 
             const headerRowIdx = mRows.length;
             const footerRowIdx = footerRow ? aoa.length - 1 : -1;
@@ -3238,12 +3854,16 @@
             });
         }
 
+        function exportKasaDayExcel(dayKey) { exportKasaExcelInternal([dayKey], fmtDate(dayKey)); }
         function exportKasaRangeExcel() {
             const s = document.getElementById('rep-start').value;
             const e = document.getElementById('rep-end').value;
-            const acc = getAcc();
-            let days = Object.keys(acc.days || {}).sort().reverse();
+            let days = Object.keys(getAcc().days || {}).sort().reverse();
             if (s && e) days = days.filter(d => d >= s && d <= e);
+            exportKasaExcelInternal(days, s && e ? `${fmtDate(s)} - ${fmtDate(e)}` : 'Tüm Tarihler');
+        }
+        function exportKasaExcelInternal(days, rangeLabel = 'Tüm Tarihler') {
+            const acc = getAcc();
             const rows = [];
             let gTot = 0;
             days.forEach(d => (acc.days[d] || []).forEach(p => (p.transactions || []).forEach(tx => {
@@ -3264,9 +3884,9 @@
             })));
             if (rows.length === 0) return showToast('Aktarılacak kayıt bulunamadı!', 'warn');
             const headers = ['Tarih', 'Ürün', 'Müşteri Adı', 'Müşteri Tel', 'Birim Fiyat', 'Miktar', 'Nakliye', 'Vergi', 'Ödeme', 'Toplam'];
-            const metaRows = [[`${acc.name} - Detaylı Satış Raporu`, s && e ? `${fmtDate(s)} - ${fmtDate(e)}` : 'Tüm Tarihler']];
+            const metaRows = [[`${acc.name} - Detaylı Satış Raporu (${rangeLabel})`]];
             const footerRow = ['', '', '', '', '', '', '', '', 'GENEL TOPLAM:', plainTL(gTot)];
-            const makeBlob = () => createExcelBlobFromData(metaRows, headers, rows, footerRow, [13, 22, 22, 16, 14, 12, 12, 9, 12, 16], 'Satis_Raporu');
+            const makeBlob = () => createExcelBlobFromData(metaRows, headers, rows, footerRow, [14, 24, 28, 16, 14, 12, 12, 9, 12, 16], 'Satis_Raporu');
             openExcelPreviewModal(`${acc.name} - Detaylı Satış Raporu`, 'Satis_Raporu', metaRows, headers, rows, footerRow, () => {
                 downloadBlob(makeBlob(), 'Satis_Raporu.xlsx');
                 showToast('Excel raporu indirildi!');
@@ -3401,7 +4021,7 @@
             ]);
             const headers = ['Tarih', 'İşlem Türü', 'Ürün / Detay', 'Miktar', 'Birim Fiyat', 'Vergi', 'Not / Yer', 'Tutar'];
             const metaRows = [
-                [`Müşteri: ${cust.name}`, `Telefon: ${cust.phone || '-'}`, `Toplam Borç: ${plainTL(borc)}`, `Toplam Ödeme: ${plainTL(odeme)}`]
+                [`Müşteri: ${cust.name}  |  Telefon: ${cust.phone || '-'}  |  Toplam Borç: ${plainTL(borc)}  |  Toplam Ödeme: ${plainTL(odeme)}`]
             ];
             const footerRow = ['', '', '', '', '', '', 'GÜNCEL BAKİYE:', plainTL(borc - odeme)];
             const fileName = `${trClean(cust.name)}_Ekstre.xlsx`;
