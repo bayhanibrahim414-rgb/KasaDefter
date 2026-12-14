@@ -1002,6 +1002,24 @@
                 <!-- 5. GEÇMİŞ & RAPORLAR -->
                 <section id="tab-history" class="tab-view hidden space-y-4">
                     <h2 class="text-base sm:text-xl font-extrabold text-sky-600 dark:text-sky-400">Geçmiş Satış Detayları ve Raporlar</h2>
+                    <div class="surface-card rounded-3xl p-4 sm:p-5 border-l-4 border-l-rose-500 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" onclick="toggleDeletedLogPanel()" class="flex items-center gap-2 text-left min-w-0 flex-1">
+                                <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 inline-flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="font-extrabold text-sm flex items-center gap-2">
+                                        <span>Son Silinenler</span>
+                                        <span id="history-deleted-count" class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 text-[11px] font-black">0</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Silinen tüm kayıtlar burada listelenir</div>
+                                </div>
+                            </button>
+                            <button type="button" onclick="toggleDeletedLogPanel()" id="history-deleted-toggle-btn" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold shrink-0">Göster</button>
+                        </div>
+                        <div id="history-deleted-panel" class="hidden space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800"></div>
+                    </div>
                     <div class="surface-card rounded-3xl p-4 sm:p-5 space-y-3 border-l-4 border-l-sky-500">
                         <div class="font-bold text-sm">Tarih Aralığı Seç ve Önizle</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1390,8 +1408,12 @@
                     </div>
                 </div>
             </div>
-            <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end shrink-0 bg-slate-50/80 dark:bg-slate-900/60">
-                <button type="button" onclick="closeAboutModal()" class="px-4 py-2 rounded-xl bg-slate-200/90 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-xs transition">Kapat</button>
+            <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0 bg-slate-50/80 dark:bg-slate-900/60">
+                <button type="button" id="about-install-app-btn" onclick="installAppOnDesktop()" class="hidden px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-500 hover:opacity-95 text-white font-extrabold text-xs shadow-sm items-center gap-1.5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Uygulamayı Kur</span>
+                </button>
+                <button type="button" onclick="closeAboutModal()" class="ml-auto px-4 py-2 rounded-xl bg-slate-200/90 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-xs transition">Kapat</button>
             </div>
         </div>
     </div>
@@ -2541,6 +2563,13 @@
             const acc = getAcc();
             if (!acc.saleSheets || !acc.saleSheets[sheetId]) return;
             openConfirmModal('Satış Sayfasını Sil', 'Bu satış sayfasını ve bağlı tüm satışları geri almak istiyor musunuz?', () => {
+                const sObj = acc.saleSheets[sheetId];
+                const sTot = (sObj.rows || []).reduce((sum, r) => sum + calcSaleLineTotal(r.price, r.qty, r.shipping, r.taxRate), 0);
+                logDeletedItem(acc, {
+                    type: 'Satış Sayfası',
+                    title: sObj.customerName || 'Müşterisiz Satış',
+                    detail: `${fmtDate(sObj.date)} • ${(sObj.rows || []).length} Kalem • ${money(sTot)}`
+                });
                 revertSheetTransactions(acc, sheetId);
                 delete acc.saleSheets[sheetId];
                 saveStore();
@@ -2822,6 +2851,11 @@
                         if (tx.cariTxId && acc.cariTxs && acc.cariTxs[tx.cariTxId]) delete acc.cariTxs[tx.cariTxId];
                         if (tx.linkedCollectCariId && acc.cariTxs && acc.cariTxs[tx.linkedCollectCariId]) delete acc.cariTxs[tx.linkedCollectCariId];
                     });
+                    logDeletedItem(acc, {
+                        type: 'Kasa Ürünü',
+                        title: prod.name || 'Ürün',
+                        detail: `${(prod.transactions || []).length} İşlem`
+                    });
                     if (prod.stock !== '' && !isNaN(Number(prod.stock)) && restoredQty > 0) {
                         syncTemplateStock(prod, Number(prod.stock) + restoredQty);
                     }
@@ -2882,6 +2916,11 @@
                     if (!sheet.rows || sheet.rows.length === 0) delete acc.saleSheets[tx.sheetId];
                     else sheet.updatedAt = Date.now();
                 }
+                logDeletedItem(acc, {
+                    type: 'Satış',
+                    title: prod.name || 'Ürün',
+                    detail: `${fmtDate(dayKey)} • ${tx.customer || 'Müşterisiz'} • ${tx.qty} ${tx.unit} • ${money(total)}`
+                });
                 if (prod.stock !== '' && !isNaN(Number(prod.stock))) {
                     prod.stock = Number(prod.stock) + (Number(tx.qty) || 0);
                     syncTemplateStock(prod, prod.stock);
@@ -3365,22 +3404,41 @@
             const acc = getAcc();
             const c = acc.customers[id];
             if (!c) return;
-            openConfirmModal('Hesabı Sil', `"${c.name}" hesabı ve cari hareketleri silinsin mi? (Müşteriler rehberinde kayıtlı kalmaya devam eder.)`, () => {
+            openConfirmModal('Hesabı Sil', `"${c.name}" hesabı silinsin mi? (Müşteriler rehberi, yapılmış satışlar ve stok miktarı korunur.)`, () => {
+                const bal = getCustomerBalance(id);
+                logDeletedItem(acc, {
+                    type: 'Hesap',
+                    title: c.name,
+                    detail: `${c.phone ? c.phone + ' • ' : ''}Bakiye: ${money(bal)}`
+                });
+                const deletedCtxIds = new Set();
                 Object.keys(acc.cariTxs || {}).forEach(k => {
                     const ctx = acc.cariTxs[k];
                     if (ctx && ctx.customerId === id) {
-                        if (ctx.type === 'sale') removeLinkedSaleForCariTx(acc, ctx);
+                        deletedCtxIds.add(k);
                         delete acc.cariTxs[k];
                     }
+                });
+                Object.values(acc.days || {}).forEach(dayProds => {
+                    (dayProds || []).forEach(p => {
+                        (p.transactions || []).forEach(t => {
+                            if (t.cariTxId && deletedCtxIds.has(t.cariTxId)) t.cariTxId = null;
+                            if (t.linkedCollectCariId && deletedCtxIds.has(t.linkedCollectCariId)) t.linkedCollectCariId = null;
+                        });
+                    });
+                });
+                Object.values(acc.saleSheets || {}).forEach(s => {
+                    (s.rows || []).forEach(r => {
+                        if (r.cariTxId && deletedCtxIds.has(r.cariTxId)) r.cariTxId = null;
+                    });
                 });
                 delete acc.customers[id];
                 if (selectedCariCustomerId === id) selectedCariCustomerId = null;
                 saveStore();
                 refreshAllKPIs();
                 renderCari();
-                renderKasa();
                 renderHistory();
-                showToast('Hesap silindi (müşteri rehberde korundu).');
+                showToast('Hesap silindi (satışlar ve stok korundu).');
             });
         }
 
@@ -3471,6 +3529,11 @@
             const c = acc.directory && acc.directory[id];
             if (!c) return;
             openConfirmModal('Müşteriyi Rehberden Sil', `"${c.name}" müşteriler listesinden silinsin mi?`, () => {
+                logDeletedItem(acc, {
+                    type: 'Müşteri',
+                    title: c.name,
+                    detail: c.phone || 'Telefon yok'
+                });
                 delete acc.directory[id];
                 saveStore();
                 renderCustomersDirectory();
@@ -3492,6 +3555,7 @@
 
         /* UYGULAMA HAKKINDA & UYGULAMA İÇİ ARAMA */
         function openAboutModal() {
+            updateInstallAppUI();
             const inp = document.getElementById('about-app-search');
             const res = document.getElementById('about-search-results');
             if (inp) inp.value = '';
@@ -3804,6 +3868,12 @@
                 const acc = getAcc();
                 const tx = acc.cariTxs[txId];
                 if (tx) {
+                    const cust = acc.customers && acc.customers[tx.customerId];
+                    logDeletedItem(acc, {
+                        type: tx.type === 'sale' ? 'Veresiye Satış' : 'Tahsilat',
+                        title: cust ? cust.name : (tx.item || 'Cari İşlem'),
+                        detail: `${fmtDate(tx.date)} • ${tx.item ? tx.item + ' • ' : ''}${money(tx.amount)}`
+                    });
                     if (tx.type === 'sale') {
                         removeLinkedSaleForCariTx(acc, tx);
                     } else if (tx.type === 'payment' && tx.linkedKasa) {
@@ -3913,7 +3983,13 @@
             const tpl = (getAcc().templates || [])[i];
             if (!tpl) return;
             openConfirmModal('Şablonu Sil', `"${tpl.name}" şablonunu silmek istediğinize emin misiniz?`, () => {
-                getAcc().templates.splice(i, 1);
+                const acc = getAcc();
+                logDeletedItem(acc, {
+                    type: 'Şablon',
+                    title: tpl.name,
+                    detail: `${money(tpl.price)} / ${tpl.unit === 'kg' ? 'Kg' : 'Adet'}`
+                });
+                acc.templates.splice(i, 1);
                 saveStore();
                 renderTemplates();
                 renderKasa();
@@ -4022,6 +4098,82 @@
             if (trendScroll) trendScroll.scrollLeft = trendScroll.scrollWidth;
         }
 
+        /* SON SİLİNENLER YARDIMCILARI */
+        let deletedLogOpen = false;
+        function logDeletedItem(acc, entry) {
+            if (!acc) return;
+            if (!Array.isArray(acc.deletedLog)) acc.deletedLog = [];
+            acc.deletedLog.unshift({
+                id: 'del_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                type: entry.type || 'Kayıt',
+                title: entry.title || 'Silinen Kayıt',
+                detail: entry.detail || '',
+                deletedAt: Date.now()
+            });
+            if (acc.deletedLog.length > 200) acc.deletedLog = acc.deletedLog.slice(0, 200);
+        }
+        function toggleDeletedLogPanel() {
+            deletedLogOpen = !deletedLogOpen;
+            renderDeletedLog();
+        }
+        function renderDeletedLog() {
+            const acc = getAcc();
+            const list = (acc && Array.isArray(acc.deletedLog)) ? acc.deletedLog : [];
+            const cntEl = document.getElementById('history-deleted-count');
+            if (cntEl) cntEl.textContent = list.length;
+            const panel = document.getElementById('history-deleted-panel');
+            const btn = document.getElementById('history-deleted-toggle-btn');
+            if (btn) btn.textContent = deletedLogOpen ? 'Gizle' : 'Göster';
+            if (!panel) return;
+            panel.classList.toggle('hidden', !deletedLogOpen);
+            if (!deletedLogOpen) return;
+            if (list.length === 0) {
+                panel.innerHTML = '<div class="text-xs text-slate-500 text-center py-4">Son silinenlerde kayıt bulunmuyor.</div>';
+                return;
+            }
+            panel.innerHTML = `
+                <div class="flex items-center justify-end pb-1">
+                    <button type="button" onclick="clearAllDeletedLog()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Tümünü Kalıcı Sil</button>
+                </div>
+            ` + list.map(item => {
+                const dt = new Date(item.deletedAt || Date.now()).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                return `
+                <div class="p-3 rounded-xl field-input flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 text-[10px] font-extrabold">${esc(item.type)}</span>
+                            <span class="font-extrabold break-words">${esc(item.title)}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 break-words">${esc(item.detail)}${item.detail ? ' • ' : ''}Silinme: ${dt}</div>
+                    </div>
+                    <button type="button" onclick="deleteDeletedLogItem('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 font-bold text-xs shrink-0">Kalıcı Sil</button>
+                </div>`;
+            }).join('');
+        }
+        function deleteDeletedLogItem(id) {
+            const acc = getAcc();
+            const list = (acc && Array.isArray(acc.deletedLog)) ? acc.deletedLog : [];
+            const item = list.find(x => x.id === id);
+            if (!item) return;
+            openConfirmModal('Kalıcı Olarak Sil', `"${item.title}" kaydını son silinenlerden kalıcı olarak silmek istiyor musunuz? Bu işlem geri alınamaz.`, () => {
+                acc.deletedLog = acc.deletedLog.filter(x => x.id !== id);
+                saveStore();
+                renderDeletedLog();
+                showToast('Kayıt kalıcı olarak silindi.');
+            });
+        }
+        function clearAllDeletedLog() {
+            const acc = getAcc();
+            const list = (acc && Array.isArray(acc.deletedLog)) ? acc.deletedLog : [];
+            if (list.length === 0) return;
+            openConfirmModal('Tümünü Kalıcı Sil', `Son silinenlerdeki ${list.length} kaydın tamamı kalıcı olarak silinsin mi? Bu işlem geri alınamaz.`, () => {
+                acc.deletedLog = [];
+                saveStore();
+                renderDeletedLog();
+                showToast('Son silinenler temizlendi.');
+            });
+        }
+
         /* 5. GEÇMİŞ & DETAYLI SATIŞLAR */
         function toggleHistoryDay(dayKey) {
             expandedDays[dayKey] = !expandedDays[dayKey];
@@ -4031,6 +4183,7 @@
             const acc = getAcc();
             const days = Object.keys(acc.days || {}).sort().reverse();
             const el = document.getElementById('history-days-list');
+            renderDeletedLog();
             if (days.length === 0) {
                 el.innerHTML = `<div class="surface-card rounded-2xl p-6 text-center text-sm text-slate-500">Kayıtlı gün yok.</div>`;
                 return;
@@ -4796,11 +4949,75 @@
             }, acc.pin);
         }
 
+        const STORAGE_INSTALLED_KEY = 'kasadefter_pwa_installed_v1';
+        let deferredInstallPrompt = null;
+
+        function isDesktopDevice() {
+            const ua = navigator.userAgent || '';
+            const isMobileUa = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(ua);
+            const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+            return !isMobileUa && (hasFinePointer || window.innerWidth >= 1024);
+        }
+
+        function isAppInstalled() {
+            const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+            let stored = false;
+            try { stored = localStorage.getItem(STORAGE_INSTALLED_KEY) === '1'; } catch (e) {}
+            return standalone || stored;
+        }
+
+        function updateInstallAppUI() {
+            const btn = document.getElementById('about-install-app-btn');
+            if (!btn) return;
+            const shouldShow = isDesktopDevice() && !isAppInstalled();
+            btn.classList.toggle('hidden', !shouldShow);
+            btn.classList.toggle('inline-flex', shouldShow);
+        }
+
+        async function installAppOnDesktop() {
+            if (isAppInstalled()) {
+                updateInstallAppUI();
+                return;
+            }
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                try {
+                    const choice = await deferredInstallPrompt.userChoice;
+                    if (choice && choice.outcome === 'accepted') {
+                        try { localStorage.setItem(STORAGE_INSTALLED_KEY, '1'); } catch (e) {}
+                        deferredInstallPrompt = null;
+                        updateInstallAppUI();
+                        showToast('KasaDefter bilgisayara kuruldu!');
+                        return;
+                    }
+                } catch (err) {}
+                deferredInstallPrompt = null;
+                updateInstallAppUI();
+            } else {
+                showToast('Kurulum için tarayıcı adres çubuğundaki Yükle simgesini veya menüden Uygulama olarak yükle seçeneğini kullanın.', 'info');
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            updateInstallAppUI();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            try { localStorage.setItem(STORAGE_INSTALLED_KEY, '1'); } catch (e) {}
+            deferredInstallPrompt = null;
+            updateInstallAppUI();
+            if (typeof showToast === 'function') showToast('KasaDefter bilgisayara kuruldu!');
+        });
+
         window.addEventListener('resize', () => {
             if (activeTab === 'cari') syncCariPanes();
+            updateInstallAppUI();
         });
 
         window.onload = () => {
+            updateInstallAppUI();
             loadStore();
             let savedTheme = 'light';
             try { savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'light'; } catch (e) {}
